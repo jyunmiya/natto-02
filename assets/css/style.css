@@ -1,0 +1,1411 @@
+@charset "UTF-8";
+/* =========================================================
+   いばらき納豆 日本一奪還プロジェクト
+   Figma: 2Hvcqj88ryf89BMKbIgKlD
+     PC  178:10356（1600 幅） / SP 178:12375（390 幅） / SPメニュー 178:30169
+   ブレイクポイント：767px 以下 = SP
+   ヘッダーだけは 1199px 以下でハンバーガーに切り替え（PC ナビが入りきらないため）
+   ========================================================= */
+
+:root {
+  --navy: #173a73;
+  --navy-2: #2a4f8b;
+  --gold: #cc6529;
+  --brown: #b0673e;
+  --brown-txt: #733c22;
+  --red: #d94316;
+  --white: #fcfcfc;
+  --line: rgba(23, 43, 115, .15);
+  --ff-zen: "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --ff-noto: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --ff-roboto: "Roboto", "Noto Sans JP", sans-serif;
+  /* コンテンツ幅（Figma 1140） */
+  --cw: min(1140px, calc(100vw - 80px));
+  --gutter: calc((100vw - var(--cw)) / 2);
+}
+@media (max-width: 767px) {
+  :root {
+    --cw: calc(100vw - 40px);
+  }
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--ff-noto);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+body.is-menu-open { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p, address { margin: 0; font-style: normal; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #f2a33a; outline-offset: 2px; }
+
+.u-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+@media (min-width: 768px) { .u-sp { display: none !important; } }
+@media (max-width: 767px) { .u-pc { display: none !important; } }
+
+/* =========================================================
+   コンテンツ表示アニメーション（main.js の REVEAL_TARGETS が data-reveal を付ける）
+   up：下からふわっと / down：上から / fade：フェード / slide：右から / zoom：少し拡大しながら
+   ========================================================= */
+html.js [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity .9s ease var(--reveal-delay, 0s),
+    translate .9s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0s),
+    scale .9s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0s);
+}
+html.js [data-reveal="up"],
+html.js [data-reveal=""] { translate: 0 40px; }
+/* 以下はプロジェクトについてページ（公開サイトから移植）で使う種類
+   photo：枠は動かさず、中のドット → 写真（ぼかしからクリアに）の順に表示 / stamp：スタンプを押すように */
+html.js [data-reveal="photo"] { opacity: 1; }
+html.js [data-reveal="photo"] .about-pillar__media-deco {
+  opacity: 0;
+  scale: .9;
+  transition: opacity .8s cubic-bezier(.22, 1, .36, 1), scale .8s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+html.js [data-reveal="photo"] .about-pillar__image {
+  opacity: 0;
+  filter: blur(20px);
+  transition: opacity 1.4s cubic-bezier(.22, 1, .36, 1), filter 1.4s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--reveal-delay, 0s) + .5s);
+}
+html.js [data-reveal="photo"].is-inview .about-pillar__media-deco,
+html.js [data-reveal="photo"].is-inview .about-pillar__image { opacity: 1; scale: none; filter: none; }
+html.js [data-reveal="stamp"] {
+  scale: 1.8;
+  rotate: -20deg;
+  transition: opacity .3s ease, scale .5s cubic-bezier(.34, 1.56, .64, 1), rotate .5s cubic-bezier(.34, 1.56, .64, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+html.js [data-reveal="stamp"].is-inview { scale: none; rotate: none; }
+html.js [data-reveal="down"] { translate: 0 -30px; }
+html.js [data-reveal="slide"] { translate: 60px 0; }
+html.js [data-reveal="zoom"] { translate: 0 30px; scale: .92; }
+html.js [data-reveal].is-inview { opacity: 1; }
+html.js [data-reveal]:not([data-reveal="fade"]).is-inview { translate: none; scale: none; }
+@media (max-width: 767px) {
+  html.js [data-reveal="up"] { translate: 0 24px; }
+  html.js [data-reveal="slide"] { translate: 40px 0; }
+}
+
+/* =========================================================
+   ヘッダー
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 60px;
+  background: var(--white);
+}
+.site-brand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 345px;
+  height: 180px;
+  filter: drop-shadow(5px 5px 10px rgba(23, 58, 115, .05));
+}
+.site-brand__bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.site-brand__logo { position: absolute; top: 30px; left: 30px; width: 283.84px; height: 80px; }
+/* ---------- 固定ヘッダー ----------
+   スクロールすると（main.js が .is-scrolled を付ける）、はみ出しの背景を消してロゴだけを帯の中に収める */
+html { scroll-padding-top: 60px; }
+.site-header { transition: box-shadow .25s; }
+.site-header.is-scrolled { box-shadow: 0 2px 10px rgba(23, 58, 115, .12); }
+.site-brand, .site-brand__bg, .site-brand__logo { transition: width .25s, height .25s, top .25s, left .25s, opacity .25s, filter .25s; }
+.site-header.is-scrolled .site-brand { width: 182px; height: 60px; filter: none; }
+.site-header.is-scrolled .site-brand__bg { opacity: 0; }
+.site-header.is-scrolled .site-brand__logo { top: 10px; left: 20px; width: 141.9px; height: 40px; }
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-brand, .site-brand__bg, .site-brand__logo { transition: none; }
+}
+.site-header__inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 40px;
+  height: 100%;
+}
+.gnav { display: flex; align-items: center; gap: 20px; }
+.gnav li { display: flex; align-items: center; gap: 20px; }
+.gnav li + li::before {
+  content: "";
+  width: 2px;
+  height: 15px;
+  background: url("../img/header-divider.svg") center / 15px 2px no-repeat;
+  rotate: 90deg;
+}
+.gnav a {
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color .2s;
+}
+.gnav a:hover { color: var(--gold); }
+.site-header__actions { display: flex; gap: 1px; height: 100%; }
+.header-action {
+  display: flex;
+  width: 140px;
+  height: 100%;
+  padding: 5px;
+  color: var(--white);
+  transition: filter .2s;
+}
+.header-action:hover { filter: brightness(1.08); }
+.header-action--pledge { background: var(--red); border-bottom-left-radius: 5px; }
+.header-action--contest { background: var(--gold); }
+.header-action__inner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5px;
+  border: 1px dashed rgba(252, 252, 252, .5);
+  border-radius: 3px;
+}
+.header-action__deco {
+  position: absolute;
+  top: 50%;
+  right: 4.56px;
+  translate: 0 -50%;
+  width: 30.94px;
+  height: 28.13px;
+}
+.header-action__deco--contest { right: 9px; width: 22.5px; height: 30.94px; }
+.header-action__label {
+  position: relative;
+  font-family: var(--ff-zen);
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.header-action__icon { position: relative; align-self: flex-end; width: 15px; height: 15px; margin-bottom: 9px; }
+
+/* SP ヘッダー */
+.sp-header {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 10px 10px 10px 15px;
+  background: var(--white);
+}
+.sp-header__logo img { width: 124.18px; height: 35px; }
+.menu-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.menu-toggle__line { width: 15px; height: 1px; border-radius: 1px; background: var(--white); transition: translate .25s, rotate .25s, opacity .2s; }
+/* メニューを開いているときは × に変える */
+.menu-toggle.is-open .menu-toggle__line { width: 18px; }
+.menu-toggle.is-open .menu-toggle__line:nth-child(1) { translate: 0 6px; rotate: 45deg; }
+.menu-toggle.is-open .menu-toggle__line:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open .menu-toggle__line:nth-child(3) { translate: 0 -6px; rotate: -45deg; }
+
+@media (max-width: 1199px) {
+  .site-brand, .site-header__inner { display: none; }
+  .sp-header { display: flex; }
+}
+
+/* =========================================================
+   SP メニュー（Figma 178:30169）
+   ========================================================= */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(252, 252, 252, .96);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity .25s;
+}
+.mobile-menu.is-open { opacity: 1; }
+.mobile-menu[hidden] { display: none; }
+.mobile-menu__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  padding: 10px 10px 10px 15px;
+}
+.mobile-nav { padding: 40px 20px; }
+.mobile-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 310px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.mobile-nav__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  font-feature-settings: "palt";
+}
+.mobile-nav__link::before {
+  content: "";
+  flex: none;
+  width: 15px;
+  height: 18px;
+  background: url("../img/icon-bean-orange.svg") center / contain no-repeat;
+}
+.mobile-nav__link::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  margin: 0 5px 0 auto;
+  background: url("../img/icon-chevron-navy.svg") center / contain no-repeat;
+  rotate: 45deg;
+}
+.mobile-nav__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 15px 0 0 5px;
+  border-left: 1px dashed var(--navy);
+}
+.mobile-nav__sub a {
+  display: block;
+  padding-left: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .03em;
+  font-feature-settings: "palt";
+}
+.mobile-menu__join {
+  padding: 40px 20px;
+  border-radius: 30px 30px 0 0;
+  background: var(--navy-2);
+}
+@media (min-width: 1200px) {
+  .mobile-menu { display: none !important; }
+}
+
+/* =========================================================
+   共通パーツ
+   ========================================================= */
+/* 一覧ボタン（more-link） */
+.more-link {
+  position: relative;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 240px;
+  height: 60px;
+  padding: 0 15px 0 25px;
+  border-radius: 40px;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+.more-link::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed rgba(252, 252, 252, .2);
+  border-radius: 100px;
+  pointer-events: none;
+}
+.more-link::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: url("../img/icon-arrow-white.svg") center / contain no-repeat;
+  transition: translate .2s;
+}
+.more-link--wide { width: 300px; }
+@media (max-width: 767px) {
+  .more-link {
+    width: 260px;
+    height: 50px;
+    padding: 0 15px 0 20px;
+    font-size: 18px;
+  }
+  .more-link::before { border-width: 1px; }
+  .more-link::after { width: 15px; height: 15px; }
+  .more-link--fluid {
+    flex: 1;
+    width: auto;
+    height: 40px;
+    padding: 0 10px 0 15px;
+    font-size: 15px;
+  }
+}
+
+/* 波線（Figma project__border-decoration） */
+.wave {
+  height: 30px;
+  background: url("../img/wave.svg") 50% 0 / auto 100% repeat-x;
+}
+.wave--bottom { scale: 1 -1; }
+@media (max-width: 767px) {
+  .wave { height: 20px; }
+}
+
+/* カルーセル共通 */
+.carousel { position: relative; }
+.carousel__viewport { overflow: hidden; touch-action: pan-y; }
+.carousel__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.carousel__track.is-animating { transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
+.carousel__item { flex: none; }
+.carousel__item a { -webkit-user-drag: none; }
+.carousel__item img { -webkit-user-drag: none; user-select: none; }
+.carousel__dots { display: flex; align-items: center; gap: 15px; }
+.carousel__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: .5;
+  transition: opacity .2s;
+}
+.carousel__dot.is-active { opacity: 1; }
+.carousel-controls { display: flex; align-items: center; gap: 30px; padding-bottom: 10px; }
+.carousel-controls__arrows { display: flex; gap: 15px; }
+.carousel-controls .carousel__prev,
+.carousel-controls .carousel__next {
+  width: 40px;
+  height: 40px;
+  background: url("../img/arrow-circle-white.svg") center / contain no-repeat;
+  transition: opacity .2s;
+}
+.carousel-controls .carousel__prev { rotate: 180deg; }
+@media (max-width: 767px) {
+  .carousel__dots { gap: 10px; }
+  .carousel__dot { width: 5px; height: 5px; }
+  .carousel-controls { gap: 20px; padding-bottom: 0; }
+  .carousel-controls__arrows { gap: 10px; }
+  .carousel-controls .carousel__prev,
+  .carousel-controls .carousel__next { width: 30px; height: 30px; }
+}
+
+/* =========================================================
+   メインビジュアル（スライダー）
+   ========================================================= */
+.hero {
+  --hero-w: min(1140px, 71.25vw);
+  --hero-gap: calc(var(--hero-w) * 40 / 1140);
+  --hero-h: calc(var(--hero-w) * 760 / 1140);
+  padding: 20px 0 40px;
+}
+.hero-slide {
+  position: relative;
+  width: var(--hero-w);
+  margin-right: var(--hero-gap);
+  overflow: hidden;
+  border: 1px solid #e5e2de;
+  border-radius: 20px;
+  background: var(--white);
+}
+.hero-slide__img { width: 100%; height: auto; aspect-ratio: 1140 / 760; object-fit: cover; }
+/* 画像内の「宣言」ボタン部分をリンクにする（Figma hero-cta：520×195 / 下から 59） */
+.hero-slide__cta {
+  position: absolute;
+  left: 27.2%;
+  bottom: 7.76%;
+  width: 45.6%;
+  height: 25.66%;
+  border-radius: 2.4vw;
+}
+.hero-slide__cta:hover { background: rgba(255, 255, 255, .08); }
+.hero-slider__arrow {
+  position: absolute;
+  top: calc(var(--hero-h) / 2);
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  translate: -50% -50%;
+  background: url("../img/slider-next.svg") center / contain no-repeat;
+  transition: scale .2s;
+}
+.hero-slider__arrow--prev { left: calc(50% - var(--hero-w) / 2); background-image: url("../img/slider-prev.svg"); rotate: 180deg; }
+.hero-slider__arrow--next { left: calc(50% + var(--hero-w) / 2); }
+.hero-slider__dots { justify-content: center; margin-top: 40px; }
+.hero-slider__dots .carousel__dot { background: var(--navy); }
+@media (max-width: 767px) {
+  .hero {
+    --hero-w: calc(100vw * 310 / 390);
+    --hero-gap: calc(100vw * 20 / 390);
+    --hero-h: calc(var(--hero-w) * 460 / 310);
+    padding: 20px 0 30px;
+  }
+  .hero-slide { border-radius: 10px; }
+  .hero-slide__img { aspect-ratio: 310 / 460; }
+  .hero-slide__cta { left: 4.8%; top: 73.9%; bottom: auto; width: 90.4%; height: 22.8%; border-radius: 4vw; }
+  .hero-slider__arrow { width: 30px; height: 30px; background-image: url("../img/slider-arrow-sp.svg"); }
+  .hero-slider__arrow--prev { background-image: url("../img/slider-arrow-sp.svg"); }
+  .hero-slider__dots { gap: 10px; margin-top: 30px; }
+}
+
+/* =========================================================
+   プロジェクト
+   ========================================================= */
+.project__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 40px 0;
+  background: var(--navy-2);
+}
+.project__overview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 90px 40px 60px;
+  border-radius: 40px;
+  background: var(--white);
+}
+.project__title {
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: clamp(32px, 3vw, 48px);
+  line-height: 1.3;
+  letter-spacing: .06em;
+  text-align: center;
+}
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 45px;
+  width: 100%;
+  max-width: 1120px;
+  padding: 55px 0 60px;
+}
+.pillar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+  border: 2px solid var(--gold);
+  border-radius: 15px;
+  background: var(--white);
+}
+.pillar__corner {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: url("../img/pillar-corner-tl.svg") center / contain no-repeat;
+}
+.pillar__corner--tl { top: 5px; left: 5px; }
+.pillar__corner--tr { top: 5px; right: 5px; background-image: url("../img/pillar-corner-tr.svg"); scale: -1 1; }
+.pillar__corner--bl { bottom: 5px; left: 5px; scale: 1 -1; }
+.pillar__corner--br { bottom: 5px; right: 5px; background-image: url("../img/pillar-corner-tr.svg"); rotate: 180deg; }
+.pillar__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 220px;
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 33px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.pillar__heading::before,
+.pillar__heading::after {
+  content: "";
+  flex: none;
+  width: 19.41px;
+  height: 60px;
+  background: url("../img/pillar-laurel.svg") center / contain no-repeat;
+}
+.pillar__heading::before { scale: -1 1; }
+.pillar__text {
+  width: 100%;
+  padding-top: 20px;
+  border-top: 4px dotted var(--gold);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 2.1;
+  letter-spacing: .06em;
+  font-feature-settings: "palt";
+}
+/* 健康長寿：「いばベジ＋納豆スタイル」へのリンク */
+.pillar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: -10px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: .03em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-feature-settings: "palt";
+}
+.pillar__link::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M8 1h5v5M13 1 6.5 7.5M11 9v4H1V3h4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M8 1h5v5M13 1 6.5 7.5M11 9v4H1V3h4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (hover: hover) { .pillar__link:hover { text-decoration: none; } }
+@media (max-width: 1199px) and (min-width: 768px) {
+  .pillars { gap: 24px; }
+  .pillar { padding: 32px 24px; }
+  .pillar__heading { width: 100%; max-width: 220px; font-size: 26px; }
+}
+
+/* 参加しよう */
+.participation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  width: var(--cw);
+  padding: 90px 0 80px;
+}
+.participation__lead {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  color: var(--white);
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: clamp(32px, 3vw, 48px);
+  line-height: 1.3;
+  letter-spacing: .06em;
+  text-align: center;
+}
+.participation__lead::before,
+.participation__lead::after {
+  content: "";
+  flex: none;
+  width: 29.41px;
+  height: 50px;
+  background: url("../img/lead-deco-left.svg") center / contain no-repeat;
+}
+.participation__lead::after { scale: -1 1; }
+.participation__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px;
+  width: 100%;
+}
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  width: 540px;
+  max-width: 100%;
+  border-radius: 20px;
+  background: var(--white);
+  transition: translate .25s, box-shadow .25s;
+}
+.campaign-card__visual { display: block; padding: 40px 40px 0; }
+.campaign-card__visual img { width: 100%; aspect-ratio: 460 / 305; object-fit: cover; border-radius: 10px; }
+.campaign-card__link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 85px;
+  padding: 0 20px;
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: .03em;
+}
+.campaign-card__link::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: url("../img/icon-arrow-navy.svg") center / contain no-repeat;
+}
+
+@media (max-width: 767px) {
+  .project__inner { gap: 55px; padding: 10px 20px 50px; }
+  .project__overview { padding: 35px 20px 40px; border-radius: 20px; }
+  .project__title { font-size: 26px; line-height: 1.4; letter-spacing: .03em; }
+  .pillars { grid-template-columns: 1fr; gap: 20px; padding: 25px 0 30px; }
+  .pillar { gap: 20px; padding: 30px 30px 20px; border-radius: 10px; }
+  .pillar__corner { width: 10px; height: 10px; }
+  .pillar__corner--tl { top: 3px; left: 3px; }
+  .pillar__corner--tr { top: 3px; right: 3px; }
+  .pillar__corner--bl { bottom: 3px; left: 3px; }
+  .pillar__corner--br { bottom: 3px; right: 3px; }
+  .pillar__heading { width: 160px; font-size: 22px; }
+  .pillar__heading::before,
+  .pillar__heading::after { width: 9.7px; height: 30px; }
+  .pillar__text { padding-top: 15px; border-top-width: 2px; font-size: 15px; line-height: 1.8; }
+
+  .participation { gap: 30px; width: 100%; padding: 0; }
+  .participation__lead { align-items: flex-end; gap: 15px; font-size: 26px; letter-spacing: .03em; }
+  .participation__lead::before,
+  .participation__lead::after { width: 23.53px; height: 40px; }
+  .participation__cards { flex-direction: column; gap: 20px; }
+  .campaign-card { width: 100%; border-radius: 10px; }
+  .campaign-card__visual { padding: 20px 20px 0; }
+  .campaign-card__visual img { border-radius: 5px; }
+  .campaign-card__link { justify-content: space-between; height: 65px; font-size: 18px; }
+}
+
+/* =========================================================
+   トピックス
+   ========================================================= */
+.news__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  width: var(--cw);
+  margin: 0 auto;
+  padding: 100px 0;
+}
+.news__intro {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 50px;
+  width: 271px;
+}
+.news__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.news__heading img { width: 40px; height: 32.81px; }
+.news__list { display: flex; flex: 0 1 745px; flex-direction: column; gap: 20px; min-width: 0; }
+.news-item {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--white);
+  box-shadow: 0 6px 1.5px rgba(23, 43, 115, .15);
+  transition: translate .2s, box-shadow .2s;
+}
+.news-item::after {
+  content: "";
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: url("../img/icon-arrow-orange.svg") center / contain no-repeat;
+}
+.news-item__thumb { flex: none; width: 120px; height: 80px; overflow: hidden; border-radius: 5px; }
+.news-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* 画像なしの記事：ロゴを表示 */
+.news-item__thumb--noimage { display: grid; place-items: center; padding: 8px; background: #f7deba; }
+.news-item__thumb--noimage img { width: 100%; height: auto; object-fit: contain; }
+.news-item__body { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.news-item__date {
+  color: var(--gold);
+  font-family: var(--ff-roboto);
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: .015em;
+}
+.news-item__title {
+  display: -webkit-box;
+  margin-top: 15px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: .09em;
+  font-feature-settings: "palt";
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  .news__inner { flex-direction: column; }
+  .news__intro { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
+}
+@media (max-width: 767px) {
+  .news__inner { flex-direction: column; gap: 0; padding: 20px 0 60px; }
+  .news__intro { width: auto; }
+  .news__heading { gap: 5px; font-size: 31px; }
+  .news__heading img { width: 30px; height: 24.6px; }
+  .news__list { flex-basis: auto; padding: 25px 0 30px; }
+  .news-item {
+    align-items: flex-start;
+    gap: 20px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 1.5px rgba(23, 43, 115, .15);
+  }
+  .news-item::after { display: none; }
+  .news-item__thumb { width: 90px; height: 90px; }
+  .news-item__date { font-size: 15px; }
+  .news-item__title { margin-top: 10px; font-size: 15px; -webkit-line-clamp: 3; }
+  .news__footer { display: flex; justify-content: center; }
+}
+
+/* =========================================================
+   茶色エリア（特集・名鑑・レシピ）
+   ========================================================= */
+.brown-area { background: linear-gradient(var(--white) 50%, var(--navy) 50%); }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: var(--cw);
+  margin: 0 auto;
+}
+.section-foot {
+  display: flex;
+  justify-content: flex-end;
+  width: var(--cw);
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .section-head { width: 100%; padding: 0 20px; }
+  .section-foot { justify-content: space-between; align-items: center; gap: 20px; width: 100%; padding: 0 20px; }
+}
+
+/* ---------- 特集 ---------- */
+.features {
+  padding-bottom: 20px;
+  border-radius: 60px 60px 0 0;
+  background: var(--brown);
+  color: var(--white);
+}
+.features .section-head { padding: 105px 0 50px; }
+.features__heading { display: flex; align-items: center; gap: 40px; font-family: var(--ff-zen); font-weight: 700; }
+.features__badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 140px;
+  height: 115.61px;
+  margin: -20px -20px -20px 0;
+  color: var(--gold);
+  font-size: 42px;
+  line-height: 1.3;
+}
+.features__badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/features-badge.svg") center / contain no-repeat;
+  scale: -1 1;
+}
+.features__badge span { position: relative; }
+.features__title { font-size: clamp(36px, 3.25vw, 52px); line-height: 1.3; letter-spacing: .06em; white-space: nowrap; }
+.features__carousel .carousel__viewport { padding: 0 var(--gutter) 60px; }
+.features__carousel .carousel__item { width: 350px; margin-right: 45px; }
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 0 5px rgba(153, 82, 38, .3);
+}
+.feature-card__visual { position: relative; display: block; height: 235px; overflow: hidden; }
+.feature-card__visual img { width: 100%; height: 100%; object-fit: cover; transition: scale .4s; }
+.feature-card__badge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 15px 5px 10px;
+  border-top-right-radius: 20px;
+  background: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: .09em;
+}
+.feature-card__badge::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: url("../img/icon-feature.svg") center / contain no-repeat;
+  scale: -1 1;
+}
+.feature-card__body { display: flex; flex: 1; flex-direction: column; padding: 30px; }
+.feature-card__title {
+  display: -webkit-box;
+  margin-bottom: 15px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: .09em;
+  font-feature-settings: "palt";
+}
+/* 日付の代わりに「誰に聞いたか」などの短いリードを置くとき */
+.feature-card__lead {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: .04em;
+  color: var(--brown-txt);
+}
+.feature-card__date { color: var(--gold); font-family: var(--ff-roboto); font-size: 17px; line-height: 1; letter-spacing: .015em; }
+
+@media (max-width: 767px) {
+  .features { padding: 55px 0 40px; border-radius: 30px 30px 0 0; }
+  .features .section-head { padding: 0 20px; }
+  .features__heading { gap: 15px; }
+  .features__badge { width: 65px; height: 53.68px; margin: 0; font-size: 22px; }
+  .features__title { font-size: 31px; letter-spacing: .03em; }
+  .features__carousel .carousel__viewport { padding: 25px 20px 30px; }
+  .features__carousel .carousel__item { width: 270px; margin-right: 20px; }
+  .feature-card { border-radius: 10px; }
+  .feature-card__visual { height: 180px; }
+  .feature-card__body { padding: 15px 20px; }
+  .feature-card__title { font-size: 15px; -webkit-line-clamp: 3; }
+  .feature-card__date { font-size: 15px; }
+}
+
+/* ---------- 茨城納豆名鑑 ---------- */
+.directory {
+  position: relative;
+  overflow: hidden;
+  background: #f6ece4;
+}
+.directory__bg {
+  position: absolute;
+  inset: -20px;
+  background: url("../img/directory-bg.jpg") center / cover no-repeat;
+  filter: blur(14px);
+  opacity: .32;
+}
+.directory__dots {
+  position: relative;
+  height: 140px;
+  background: url("../img/directory-dots.svg") 50% 0 / auto 100% repeat-x;
+}
+.directory__dots--bottom { scale: 1 -1; }
+.directory__inner { position: relative; padding: 60px 0 76px; }
+.directory__heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  color: var(--brown-txt);
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.4;
+  letter-spacing: .06em;
+}
+.directory__heading::before,
+.directory__heading::after {
+  content: "";
+  flex: none;
+  width: 36.66px;
+  height: 60.64px;
+  background: url("../img/directory-lead-deco.svg") center / contain no-repeat;
+}
+.directory__heading::after { scale: -1 1; }
+.directory__stage {
+  position: relative;
+  width: var(--cw);
+  height: calc(var(--cw) * 694 / 1140);
+  margin: 53px auto 0;
+}
+.directory__book {
+  position: absolute;
+  top: calc(var(--cw) * 22 / 1140);
+  left: 50%;
+  width: calc(var(--cw) * 1260 / 1140);
+  max-width: none;
+  translate: -50% 0;
+}
+.directory__list { position: relative; display: flex; gap: calc(var(--cw) * 60 / 1140); }
+.directory__list li { flex: 1; }
+.directory-card { position: relative; display: block; }
+.directory-card__photo {
+  display: block;
+  aspect-ratio: 340 / 510;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+.directory-card__photo img { width: 100%; height: 100%; object-fit: cover; transition: scale .5s; }
+.directory-card__label {
+  position: absolute;
+  top: calc(var(--cw) * 45 / 1140);
+  left: calc(var(--cw) * -18 / 1140);
+  z-index: 1;
+  color: var(--brown-txt);
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: calc(var(--cw) * 38 / 1140);
+  line-height: 1;
+  letter-spacing: .12em;
+  writing-mode: vertical-rl;
+  text-shadow: 0 0 4px #fff, 0 0 8px #fff;
+}
+.directory-card__arrow {
+  position: absolute;
+  left: 50%;
+  bottom: 7.45%;
+  width: 60px;
+  height: 60px;
+  translate: -50% 0;
+  background: url("../img/directory-arrow.svg") center / contain no-repeat;
+  transition: translate .2s;
+}
+
+@media (max-width: 767px) {
+  .directory__dots { height: 70px; }
+  .directory__bg { filter: blur(6px); opacity: .28; background-size: 260% auto; }
+  .directory__inner { padding: 50px 0 70px; }
+  .directory__heading { gap: 18px; font-size: 31px; }
+  .directory__heading::before,
+  .directory__heading::after { width: 20px; height: 33px; }
+  .directory__stage { width: 100%; height: auto; margin-top: 25px; }
+  .directory__list { flex-direction: column; gap: 30px; padding-left: 40px; }
+  .directory-card__photo { aspect-ratio: auto; height: 195px; border-radius: 100px 0 0 100px; }
+  .directory-card__label { top: 25px; left: -10px; font-size: 20px; letter-spacing: .1em; }
+  .directory-card__arrow { left: auto; right: 10px; bottom: 10px; width: 30px; height: 30px; translate: none; }
+}
+
+/* ---------- 納豆レシピ ---------- */
+.recipes {
+  border-radius: 0 0 60px 60px;
+  background: var(--brown);
+  color: var(--white);
+}
+.recipes .section-head { padding-top: 70px; }
+.recipes__heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: clamp(36px, 3.25vw, 52px);
+  line-height: 1.3;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.recipes__heading img { width: 50px; height: 55.63px; margin-bottom: -5.6px; }
+.recipes__content {
+  display: flex;
+  align-items: flex-start;
+  gap: 85px;
+  padding: 50px 0 60px var(--gutter);
+}
+.recipes__lead {
+  display: flex;
+  flex: none;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 10px;
+}
+.recipes__lead span {
+  width: 62px;
+  padding: 10px;
+  background: var(--white);
+  color: var(--brown-txt);
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+.recipes__carousel { flex: 1; min-width: 0; }
+.recipes__carousel .carousel__item { width: 280px; margin-right: 40px; }
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: 0 0 5px rgba(153, 82, 38, .3);
+}
+.recipe-card__visual { position: relative; display: block; aspect-ratio: 1; overflow: hidden; }
+.recipe-card__visual img { width: 100%; height: 100%; object-fit: cover; transition: scale .4s; }
+.recipe-card__visual::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 10px;
+  width: 40px;
+  height: 80px;
+  background: url("../img/recipe-ribbon.svg") center / contain no-repeat;
+}
+.recipe-card__body { display: block; padding: 30px; }
+.recipe-card__title {
+  display: -webkit-box;
+  max-width: 200px;
+  height: 55px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: .09em;
+  font-feature-settings: "palt";
+}
+.recipes .section-foot { padding-bottom: 80px; }
+
+@media (max-width: 1023px) and (min-width: 768px) {
+  .recipes__content { gap: 40px; }
+  .recipes__lead span { width: 52px; font-size: 32px; }
+}
+@media (max-width: 767px) {
+  .recipes { padding: 40px 0 60px; border-radius: 0 0 20px 20px; }
+  .recipes .section-head { padding-top: 0; }
+  .recipes__heading { gap: 5px; font-size: 31px; letter-spacing: .03em; }
+  .recipes__heading img { width: 30px; height: 33.38px; margin-bottom: -3.4px; }
+  .recipes__content { display: block; padding: 25px 0 0; }
+  .recipes__lead { display: block; padding: 0 20px; }
+  .recipes__lead span {
+    display: inline;
+    width: auto;
+    padding: 0;
+    background: none;
+    color: var(--white);
+    font-size: 22px;
+    letter-spacing: .06em;
+    writing-mode: horizontal-tb;
+  }
+  .recipes__lead span:first-child { margin-right: -.3em; }
+  .recipes__carousel .carousel__viewport { padding: 30px 20px; }
+  .recipes__carousel .carousel__item { width: 270px; margin-right: 20px; }
+  .recipe-card__body { padding: 15px 20px; }
+  .recipe-card__title { height: auto; max-width: none; font-size: 15px; }
+  .recipes .section-foot { padding-bottom: 0; }
+}
+
+/* =========================================================
+   フッター
+   ========================================================= */
+.site-footer {
+  padding: 80px max(40px, calc((100% - 1300px) / 2)) 35px;
+  background: var(--navy);
+  color: var(--white);
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+.site-footer__contact { display: flex; flex-direction: column; gap: 30px; }
+.site-footer__logo img { width: 240px; height: 67.64px; }
+.site-footer__address { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: normal; }
+.site-footer__tel { display: flex; gap: 15px; font-family: var(--ff-roboto); }
+.footer-nav { display: flex; gap: 60px; }
+.footer-nav__col { display: flex; flex-direction: column; gap: 15px; }
+.footer-nav__col--simple { justify-content: space-between; gap: 30px; }
+.footer-nav__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  font-feature-settings: "palt";
+}
+.footer-nav__link::before {
+  content: "";
+  flex: none;
+  width: 15px;
+  height: 18px;
+  background: url("../img/icon-bean.svg") center / contain no-repeat;
+}
+.footer-nav__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-left: 5px;
+  border-left: 1px dashed var(--white);
+}
+.footer-nav__sub a {
+  display: block;
+  padding-left: 10px;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .03em;
+  font-feature-settings: "palt";
+}
+.site-footer a:hover { opacity: .7; }
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 40px;
+  border-top: 2px dashed rgba(252, 252, 252, .5);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .015em;
+}
+.site-footer__bottom small { font-family: var(--ff-roboto); font-size: inherit; }
+
+@media (max-width: 767px) {
+  .site-footer { padding: 60px 20px; }
+  .site-footer__inner { display: block; padding: 0; }
+  .site-footer__contact { align-items: center; gap: 25px; padding-bottom: 25px; }
+  .site-footer__logo img { width: 230px; height: 64.83px; }
+  .site-footer__address { align-items: center; font-size: 13px; line-height: 1.5; text-align: center; }
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 10px;
+    padding: 30px 0;
+    border-top: 1px dashed rgba(252, 252, 252, .5);
+    border-bottom: 1px dashed rgba(252, 252, 252, .5);
+  }
+  .footer-nav__col, .footer-nav__col--simple, .footer-nav__col--simple li { display: contents; }
+  .footer-nav__link { align-items: center; font-weight: 700; font-size: 13px; letter-spacing: 0; line-height: normal; }
+  .footer-nav__link::before { width: 12px; height: 13px; rotate: 180deg; }
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding-top: 25px;
+    border-top: 0;
+    font-size: 13px;
+    line-height: normal;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   PC のマウスオーバー（コンテンツ内のボタン・カード・矢印）
+   基本は色の反転。タッチ端末・SP では付けない
+   ========================================================= */
+.more-link,
+.campaign-card__link,
+.news-item,
+.news-item__title,
+.news-item__date,
+.feature-card__body,
+.feature-card__title,
+.recipe-card__body,
+.recipe-card__title {
+  transition-property: background-color, color, border-color, box-shadow, translate;
+  transition-duration: .25s;
+}
+.more-link::before { transition: border-color .25s; }
+.more-link::after,
+.news-item::after,
+.campaign-card__link::after,
+.directory-card__arrow,
+.hero-slider__arrow,
+.carousel-controls .carousel__prev,
+.carousel-controls .carousel__next {
+  transition: background-image .25s, translate .25s, scale .25s;
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  /* 一覧ボタン：紺 → 白地＋紺文字 */
+  .more-link:hover {
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: inset 0 0 0 2px var(--navy);
+  }
+  .more-link:hover::before { border-color: rgba(23, 58, 115, .3); }
+  .more-link:hover::after { background-image: url("../img/icon-arrow-navy.svg"); translate: 3px 0; }
+
+  /* 参加カード：リンク行を紺地＋白文字に */
+  .campaign-card { overflow: hidden; }
+  .campaign-card:hover { translate: 0 -4px; box-shadow: 0 10px 20px rgba(0, 0, 0, .15); }
+  .campaign-card:hover .campaign-card__link { background: var(--navy); color: var(--white); }
+  .campaign-card:hover .campaign-card__link::after { background-image: url("../img/icon-arrow-white.svg"); translate: 3px 0; }
+
+  /* トピックス：白 → 紺 */
+  .news-item:hover { border-color: var(--navy); background: var(--navy); }
+  .news-item:hover .news-item__title { color: var(--white); }
+  .news-item:hover .news-item__date { color: #f4b183; }
+  .news-item:hover::after { background-image: url("../img/icon-arrow-orange-hover.svg"); translate: 3px 0; }
+
+  /* 特集・レシピカード：本文エリアを紺地＋白文字に */
+  .feature-card:hover .feature-card__body,
+  .recipe-card:hover .recipe-card__body { background: var(--navy); }
+  .feature-card:hover .feature-card__title,
+  .recipe-card:hover .recipe-card__title { color: var(--white); }
+  .feature-card:hover .feature-card__date { color: #f4b183; }
+  .feature-card:hover .feature-card__visual img,
+  .recipe-card:hover .recipe-card__visual img { scale: 1.05; }
+
+  /* 名鑑：矢印をオレンジ地＋白矢印に */
+  .directory-card:hover .directory-card__photo img { scale: 1.05; }
+  .directory-card:hover .directory-card__arrow { background-image: url("../img/directory-arrow-hover.svg"); scale: 1.08; }
+
+  /* カルーセル矢印：白枠 → 白塗り＋茶色矢印 / メインビジュアル：紺 → 白地＋紺矢印 */
+  .carousel-controls .carousel__prev:hover,
+  .carousel-controls .carousel__next:hover { background-image: url("../img/arrow-circle-white-hover.svg"); }
+  .hero-slider__arrow:hover { background-image: url("../img/slider-next-hover.svg"); scale: 1.08; }
+  .carousel__dot:hover { opacity: .8; }
+}
+
+/* 固定ヘッダー：狭めの PC はナビとロゴが重ならないように詰める（各ルールの後に置くこと） */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .site-header__inner { gap: 16px; }
+  .gnav, .gnav li { gap: 10px; }
+  .gnav a { font-size: 14px; }
+  .header-action { width: 112px; }
+  .header-action__label { font-size: 14px; }
+  .site-header:not(.is-scrolled) .site-brand { width: 270px; height: 141px; }
+  .site-header:not(.is-scrolled) .site-brand__logo { top: 23px; left: 23px; width: 222px; height: 62.6px; }
+}
+
+/* 準備中のナビ：薄く表示して押せないようにする（HTML 側は href を外し aria-disabled を付ける） */
+a.is-nav-disabled { opacity: .35; pointer-events: none; cursor: default; }
+@media (max-width: 767px) { .feature-card__lead { font-size: 13px; } }
+@media (hover: hover) and (min-width: 768px) { .feature-card:hover .feature-card__lead { color: #f4b183; } }
+
+/* 茨城納豆名鑑：準備中のカードは薄くして押せないようにする */
+.directory-card.is-disabled { pointer-events: none; cursor: default; }
+.directory-card.is-disabled .directory-card__photo { position: relative; }
+.directory-card.is-disabled .directory-card__photo img { filter: grayscale(.6); }
+.directory-card.is-disabled .directory-card__photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(252, 248, 242, .55); }
+.directory-card.is-disabled .directory-card__label { opacity: .55; }
+.directory-card.is-disabled .directory-card__arrow { display: none; }
+
+/* メインビジュアル2枚目（レシピのバナー）：絵の中の「詳しくはこちら」の帯だけを押せるようにする（公開サイトと同じ値） */
+.hero-slide__cta--banner { left: 61.4%; top: 89.47%; bottom: auto; width: 38.6%; height: 10.53%; border-radius: 0; }
+@media (max-width: 767px) {
+  .hero-slide__cta--banner { left: 0; top: 90.22%; width: 100%; height: 9.78%; border-radius: 0; }
+}
+
+/* 納豆レシピのカード：レシピ名の下の投稿者ニックネーム（公開サイトと同じ）。写真の赤いリボンは出さない */
+.recipe-card__author { display: flex; align-items: center; gap: 8px; margin-top: 14px; color: #5d6b85; font-size: 13px; line-height: 1.5; letter-spacing: .04em; transition: color .25s; }
+.recipe-card__author::before { content: ""; flex: none; width: 16px; height: 1px; background: currentColor; opacity: .6; }
+.recipe-card__author .recipe-user-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recipe-card__visual::after { content: none; }
+@media (max-width: 767px) { .recipe-card__author { margin-top: 8px; font-size: 12px; } }
+@media (hover: hover) and (min-width: 768px) { .recipe-card:hover .recipe-card__author { color: rgba(252, 252, 252, .85); } }
+
+/* 特集を隠している間は、名鑑の上の背景をトピックスと同じ白にする */
+.brown-area > .features[hidden] + .directory { margin-top: 0; }
+
+/* 動かす必要のないカルーセル（1枚だけ／全部が表示幅に収まる。main.js が .is-static を付ける）：複製・矢印・ドットを出さない */
+.carousel.is-static .is-clone,
+.carousel.is-static > .carousel__prev,
+.carousel.is-static > .carousel__next,
+.carousel.is-static > .carousel__dots { display: none; }
+.carousel-controls[hidden] { display: none !important; }
+
+/* =========================================================
+   公式SNS（X・Instagram）のアイコン
+   HTML はインラインSVG（パスに依存しないので全ページ同じブロックを貼れる）。色は currentColor で切り替える
+   ヘッダー：紺のロゴだけ → ホバーで gold ／ フッター（--footer）：白の丸枠 → ホバーで白地＋紺
+   ========================================================= */
+.sns-links { display: flex; flex: none; align-items: center; }
+.sns-links__link {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+.sns-links__link svg { display: block; width: 20px; height: 20px; fill: currentColor; }
+.sns-links__link:focus-visible { outline-offset: -2px; }
+.site-header__inner .sns-links { margin: 0 -12px; }
+@media (hover: hover) { .sns-links__link:hover { color: var(--gold); } }
+
+/* 1199px 以下：ハンバーガーの左。押せる範囲を 44px にし、押し間違えないようボタンとの間を空ける */
+@media (max-width: 1199px) {
+  .sp-header .sns-links,
+  .mobile-menu__header .sns-links { margin: 0 10px 0 auto; }
+  .sns-links__link { width: 44px; height: 44px; }
+}
+/* PC：アイコンの分だけナビを詰めて、左のロゴと重ならないようにする */
+@media (min-width: 1440px) and (max-width: 1559px) {
+  .site-header__inner { gap: 32px; }
+  .gnav, .gnav li { gap: 13px; }
+  .gnav a { font-size: 16px; }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .site-header__inner .sns-links { margin: 0 -8px; }
+}
+
+/* フッター：住所・電話の下 */
+.sns-links--footer { gap: 12px; }
+.sns-links--footer .sns-links__link { width: 44px; height: 44px; border: 1px solid rgba(252, 252, 252, .6); }
+.sns-links--footer .sns-links__link:focus-visible { outline-offset: 2px; }
+@media (hover: hover) {
+  .site-footer .sns-links__link:hover { opacity: 1; border-color: var(--white); background: var(--white); color: var(--navy); }
+}
+/* 左の列が高くなっても、右のナビの間隔は元のまま（アイコンを置く前の高さ）に保つ */
+@media (min-width: 1214px) {
+  .footer-nav { align-self: flex-start; min-height: 195px; }
+}

@@ -1,0 +1,375 @@
+@charset "UTF-8";
+/* =========================================================
+   茨城納豆名鑑（モックアップ）
+   style.css → page.css → meikan.css の順に読み込む。
+   ヒーロー・パンくず・ボタン・カードは既存の部品を使い、ここには名鑑固有の部分だけを書く。
+   見せ方：トップの「本」のイラストを引き継ぎ、白い誌面＋紺の表紙＋見出しタブで構成する。
+   ========================================================= */
+.meikan {
+  --m-paper: #f6ece4;        /* トップの名鑑セクションと同じ生成り */
+  --m-ph: #f3e8da;
+  --m-dash: rgba(204, 101, 41, .45);
+  --m-serif: "Kaisei HarunoUmi", serif;
+  display: flow-root; /* 下の余白まで生成りにする */
+  background: var(--m-paper);
+}
+.meikan .page-hero { z-index: 1; }
+.meikan [hidden] { display: none !important; }
+.meikan ul { list-style: none; }
+/* 文節のまとまり。入りきるときは途中で折り返さない */
+.meikan .phrase { display: inline-block; white-space: pre-wrap; }
+
+/* 長い文は文節で折り返す（対応ブラウザのみ。非対応なら通常の折り返し） */
+.meikan-text, .meikan-goods .feature-card__lead, .meikan-goods .feature-card__title { word-break: auto-phrase; }
+
+/* ---------- 目次（index.html） ---------- */
+.meikan-index .directory__inner { padding: 110px 0 60px; }
+.meikan-index .directory__stage { margin-top: 0; }
+.meikan-index__caption {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 78%;
+  padding: 12px 6px;
+  translate: -50% 0;
+  border-radius: 14px;
+  background: rgba(252, 252, 252, .94);
+  text-align: center;
+}
+.meikan-index__name { font-family: var(--ff-zen); font-weight: 700; font-size: clamp(17px, 2vw, 24px); line-height: 1.3; letter-spacing: .06em; color: var(--navy); }
+.meikan-index__desc { font-weight: 500; font-size: clamp(11px, 1.15vw, 14px); line-height: 1.5; color: var(--brown-txt); font-feature-settings: "palt"; }
+
+/* ---------- 本（誌面・表紙・見出しタブ） ---------- */
+.meikan-book { position: relative; width: var(--cw); margin: 90px auto 120px; }
+.meikan-book::before {
+  content: "";
+  position: absolute;
+  inset: 90px -14px -16px;
+  border-radius: 10px 10px 26px 26px;
+  background: var(--navy-2);
+}
+.meikan-tabs { position: relative; padding: 0 30px; }
+.meikan-tabs__list { display: flex; align-items: flex-end; gap: 8px; }
+.meikan-tabs__tab {
+  display: grid;
+  place-items: center;
+  min-width: 190px;
+  height: 50px;
+  padding: 0 20px;
+  border-radius: 14px 14px 0 0;
+  background: #e6cdb9;
+  color: var(--brown-txt);
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+.meikan-tabs__tab[aria-current] { height: 58px; background: var(--white); color: var(--navy); }
+@media (hover: hover) { .meikan-tabs__tab:not([aria-current]):hover { background: #f0dfd1; } }
+.meikan-book__page {
+  position: relative;
+  padding: 60px;
+  border-radius: 20px;
+  background: var(--white);
+  /* 重なった紙の小口 */
+  box-shadow: 0 4px 0 #ecdccd, 0 8px 0 var(--white);
+}
+.meikan-back { margin: -50px 0 100px; text-align: center; }
+.meikan-back .more-link { text-align: left; }
+
+/* ---------- 見出し・文字 ---------- */
+.meikan-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  color: var(--navy);
+}
+.meikan-heading::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 25px;
+  background: url("../assets/img/page/heading-icon.svg") center / contain no-repeat;
+}
+.meikan-subheading { font-family: var(--ff-zen); font-weight: 700; font-size: 18px; line-height: 1.5; letter-spacing: .06em; color: var(--brown-txt); }
+.meikan-name { font-family: var(--m-serif); font-weight: 700; font-size: 34px; line-height: 1.4; letter-spacing: .06em; color: var(--navy); }
+.meikan-text { font-weight: 500; font-size: 16px; line-height: 2; letter-spacing: .02em; }
+
+.meikan-section { margin-top: 55px; padding-top: 50px; border-top: 2px dashed var(--m-dash); }
+.meikan-section__head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.meikan-count { flex: none; font-weight: 500; font-size: 15px; color: var(--brown-txt); }
+.meikan-empty { margin-top: 30px; padding: 70px 20px; border-radius: 14px; background: var(--m-ph); text-align: center; font-weight: 700; font-size: 17px; color: var(--brown-txt); }
+
+/* 写真が届くまでの仮枠 */
+.meikan-ph {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  background: var(--m-ph);
+  color: var(--brown-txt);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+.meikan-ph::before { content: ""; width: 26px; height: 30px; background: url("../assets/img/icon-bean-orange.svg") center / contain no-repeat; opacity: .4; }
+
+/* ---------- 絞り込み ---------- */
+.meikan-filter__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.meikan-filter__buttons--area { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.meikan-filter__buttons--area .meikan-chip { padding-inline: 6px; }
+.meikan-chip {
+  min-height: 48px;
+  padding: 8px 24px;
+  border: 2px solid rgba(23, 58, 115, .25);
+  border-radius: 40px;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.meikan-chip[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--white); }
+@media (hover: hover) { .meikan-chip:not([aria-pressed="true"]):hover { border-color: var(--navy); } }
+
+/* ---------- 一覧のグリッドとカード（.feature-card を土台にする） ---------- */
+.meikan-grid { display: grid; gap: 36px; margin-top: 30px; }
+.meikan-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.meikan-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.meikan-card .feature-card__visual { height: auto; aspect-ratio: 3 / 2; }
+.meikan-card .feature-card__badge::before { width: 12px; height: 14px; background-image: url("../assets/img/icon-bean-orange.svg"); scale: none; }
+.meikan-card .feature-card__body { padding: 22px 24px 20px; }
+.meikan-card .feature-card__title { display: block; margin-bottom: 8px; }
+.meikan-card .feature-card__lead { display: block; }
+.meikan-card__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--navy);
+}
+.meikan-card__more::after { content: ""; width: 18px; height: 18px; background: url("../assets/img/icon-arrow-orange.svg") center / contain no-repeat; transition: translate .25s; }
+
+/* 関連商品 */
+.meikan-goods .feature-card__visual { aspect-ratio: 3 / 4; }
+.meikan-goods .feature-card__body { position: relative; padding: 20px 18px 48px; }
+.meikan-goods .feature-card__title { margin-bottom: 6px; font-size: 16px; line-height: 1.55; letter-spacing: .04em; }
+.meikan-card__maker { margin-bottom: 12px; font-weight: 500; font-size: 13px; line-height: 1.5; color: #5d6b85; }
+.meikan-goods .feature-card__lead { line-height: 1.75; letter-spacing: .02em; }
+.meikan-card__ext { position: absolute; right: 16px; bottom: 16px; width: 20px; height: 20px; background: url("../assets/img/page/icon-external-circle-navy.svg") center / contain no-repeat; }
+
+/* 製造所 */
+.meikan-maker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: 28px 10px 20px;
+  border: 1px solid #ecdccd;
+  border-radius: 15px;
+  text-align: center;
+  transition: background-color .25s, border-color .25s;
+}
+.meikan-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 140px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px dashed var(--m-dash);
+  border-radius: 50%;
+  background: var(--m-ph);
+  color: var(--brown-txt);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+.meikan-logo img { width: 100%; height: 100%; object-fit: contain; }
+.meikan-maker__name { margin-top: 20px; font-weight: 700; font-size: 17px; line-height: 1.5; letter-spacing: .03em; color: var(--navy); }
+.meikan-maker .meikan-card__more { padding-top: 12px; }
+.meikan-maker__soon { margin-top: auto; padding-top: 12px; font-weight: 500; font-size: 13px; line-height: 21px; color: #6d6460; }
+
+/* ---------- リンクボタン（.more-link を流用。無い項目は li ごと消せば残りが詰まる） ---------- */
+.meikan-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.meikan-links .more-link { width: 250px; height: 54px; font-size: 17px; }
+.meikan-ext::after { background-image: url("../assets/img/page/icon-external-circle-white.svg"); }
+
+/* ---------- 食事処 詳細：見開き ---------- */
+.meikan-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 100px; }
+.meikan-shop__city { display: inline-block; padding: 3px 16px; border-radius: 20px; background: var(--gold); color: var(--white); font-weight: 700; font-size: 14px; letter-spacing: .06em; }
+.meikan-shop__header .meikan-name { margin-top: 10px; }
+.meikan-shop__photo { aspect-ratio: 4 / 3; margin: 22px 0 0; overflow: hidden; border-radius: 14px; }
+.meikan-shop__photo img, .meikan-other__list img { width: 100%; height: 100%; object-fit: cover; }
+.meikan-spread__dish .meikan-text { margin-top: 18px; }
+.meikan-other { margin-top: 40px; }
+.meikan-other__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 14px; }
+.meikan-other__list .meikan-ph, .meikan-other__list img { height: auto; aspect-ratio: 4 / 3; border-radius: 10px; }
+.meikan-other__list p { margin-top: 10px; font-weight: 500; font-size: 15px; }
+.meikan-shop__info, .meikan-links--stack { padding-top: 45px; border-top: 2px dashed var(--m-dash); }
+.meikan-links--stack { flex-direction: column; justify-content: center; align-items: center; }
+.meikan-links--stack .more-link { width: 300px; }
+.meikan-dl { margin: 20px 0 0; font-size: 16px; line-height: 1.7; }
+.meikan-dl > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 10px; padding: 12px 4px; border-bottom: 1px solid #ecdccd; }
+.meikan-dl dt { font-weight: 700; color: var(--navy); }
+.meikan-dl dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+/* 本ののど（中央の影） */
+@media (min-width: 900px) {
+  .meikan-book--spread .meikan-book__page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 70px;
+    translate: -50% 0;
+    background: linear-gradient(90deg, rgba(115, 60, 34, 0), rgba(115, 60, 34, .09) 49%, rgba(115, 60, 34, .2) 50%, rgba(115, 60, 34, .06) 51%, rgba(115, 60, 34, 0));
+    pointer-events: none;
+  }
+}
+
+/* ---------- メーカー詳細 ---------- */
+.meikan-profile { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px 45px; align-items: start; }
+.meikan-logo--large { width: 180px; }
+.meikan-profile__meta { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 10px 0 16px; font-weight: 700; font-size: 16px; color: var(--brown-txt); }
+.meikan-profile__meta span { white-space: nowrap; }
+.meikan-profile .meikan-links { grid-column: 2; }
+.meikan-products { margin-top: 10px; }
+.meikan-product { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; align-items: start; padding: 30px 0; }
+.meikan-product + .meikan-product { border-top: 1px solid #ecdccd; }
+.meikan-product:last-child { padding-bottom: 0; }
+.meikan-product__photo { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 10px; }
+.meikan-product__name { font-family: var(--ff-zen); font-weight: 700; font-size: 21px; line-height: 1.5; letter-spacing: .04em; color: var(--navy); }
+.meikan-product__spec { margin: 4px 0 10px; font-weight: 700; font-size: 15px; color: #b4531c; }
+.meikan-product .meikan-text { font-size: 15px; line-height: 1.9; }
+
+/* ---------- マウスオーバー ---------- */
+@media (hover: hover) and (min-width: 768px) {
+  .meikan-card:hover .meikan-card__more,
+  .meikan-card:hover .meikan-card__maker { color: var(--white); }
+  .meikan-card:hover .meikan-card__more::after, a.meikan-maker:hover .meikan-card__more::after { translate: 3px 0; }
+  .meikan-card:hover .meikan-card__ext { background-image: url("../assets/img/page/icon-external-circle-white.svg"); }
+  a.meikan-maker:hover { border-color: var(--navy); background: #f4f6fa; }
+  .meikan-ext:hover::after { background-image: url("../assets/img/page/icon-external-circle-navy.svg") !important; }
+}
+
+/* ---------- タブレット ---------- */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .meikan-book__page { padding: 45px 36px; }
+  .meikan-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .meikan-goods { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .meikan-index__caption { bottom: 27%; width: 84%; padding: 8px 4px; }
+  .meikan-index .directory-card__arrow { width: 40px; height: 40px; }
+  .meikan-spread { gap: 40px 70px; }
+  .meikan-profile { grid-template-columns: 140px minmax(0, 1fr); gap: 24px 30px; }
+  .meikan-logo--large { width: 140px; }
+  .meikan-profile .meikan-links { grid-column: 1 / -1; }
+  .meikan-profile .meikan-links li { flex: 1 1 0; max-width: 320px; }
+  .meikan-links:not(.meikan-links--stack) .more-link { width: 100%; padding: 0 12px 0 18px; font-size: 15px; letter-spacing: 0; }
+  .meikan-product { grid-template-columns: 230px minmax(0, 1fr); gap: 26px; }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  .meikan .meikan-grid--4:not(.meikan-goods) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .meikan-spread { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .meikan-links--stack { padding-top: 0; border-top: 0; }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .meikan-links--stack { flex-flow: row nowrap; }
+  .meikan-links--stack li { flex: 1 1 0; }
+  .meikan-links--stack .more-link { width: 100%; }
+}
+
+/* ---------- SP ---------- */
+@media (max-width: 767px) {
+  .meikan-index .directory__inner { padding: 60px 0 55px; }
+  .meikan-index__caption { left: 48px; bottom: 14px; width: auto; min-width: 190px; padding: 8px 14px; translate: none; border-radius: 10px; }
+  .meikan-index__name { font-size: 17px; }
+  .meikan-index__desc { font-size: 12px; }
+
+  .meikan-book { margin: 48px auto 60px; }
+  .meikan-book::before { inset: 60px -7px -13px; border-radius: 6px 6px 16px 16px; }
+  .meikan-tabs { padding: 0 8px; }
+  .meikan-tabs__list { gap: 4px; }
+  .meikan-tabs__list li { flex: 1 1 auto; }
+  .meikan-tabs__tab { min-width: 0; height: 44px; padding: 0 6px; border-radius: 9px 9px 0 0; font-size: 14px; letter-spacing: .02em; }
+  .meikan-tabs__tab[aria-current] { height: 48px; }
+  .meikan-book__page { padding: 32px 18px; border-radius: 12px; box-shadow: 0 3px 0 #ecdccd, 0 6px 0 var(--white); }
+  .meikan-back { margin: -10px 0 60px; }
+
+  .meikan-heading { gap: 9px; font-size: 20px; }
+  .meikan-heading::before { width: 16px; height: 20px; }
+  .meikan-subheading { font-size: 16px; }
+  .meikan-name { font-size: 25px; letter-spacing: .03em; }
+  .meikan-text { font-size: 15px; line-height: 1.85; }
+  .meikan-section { margin-top: 36px; padding-top: 34px; }
+  .meikan-count { font-size: 14px; }
+  .meikan-empty { margin-top: 20px; padding: 50px 15px; font-size: 15px; }
+
+  .meikan-filter__buttons { gap: 8px; margin-top: 16px; }
+  .meikan-filter__buttons--area { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .meikan-chip { min-height: 44px; padding: 6px 16px; font-size: 15px; }
+
+  .meikan-grid { gap: 20px; margin-top: 20px; }
+  .meikan-grid--3 { grid-template-columns: minmax(0, 1fr); }
+  .meikan-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .meikan-card .feature-card__body { padding: 16px 18px; }
+  .meikan-card__more { padding-top: 10px; }
+
+  /* 関連商品は写真を左に置いた横長のカードにする */
+  .meikan-goods { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .meikan-goods .meikan-card { flex-direction: row; }
+  .meikan-goods .feature-card__visual { flex: none; width: 36%; aspect-ratio: 3 / 4; align-self: flex-start; min-height: 100%; }
+  .meikan-goods .feature-card__body { min-width: 0; padding: 14px 14px 38px; }
+  .meikan-goods .feature-card__title { font-size: 15px; line-height: 1.5; letter-spacing: .02em; }
+  .meikan-card__maker { margin-bottom: 8px; font-size: 12px; }
+  .meikan-card__ext { right: 12px; bottom: 12px; }
+
+  .meikan-maker { padding: 18px 6px 14px; border-radius: 10px; }
+  .meikan-logo { width: 96px; font-size: 13px; }
+  .meikan-maker__name { margin-top: 14px; font-size: 15px; letter-spacing: 0; }
+
+  .meikan-links { flex-direction: column; align-items: center; gap: 12px; }
+  .meikan-links li, .meikan-links--stack .more-link { width: 100%; max-width: 300px; }
+  .meikan-links .more-link { width: 100%; height: 50px; font-size: 16px; }
+
+  .meikan-spread { gap: 34px; }
+  .meikan-shop__photo { margin-top: 16px; border-radius: 8px; }
+  .meikan-other { margin-top: 30px; }
+  .meikan-other__list { gap: 12px; }
+  .meikan-shop__info { padding-top: 32px; }
+  .meikan-dl { margin-top: 14px; font-size: 15px; }
+  .meikan-dl > div { grid-template-columns: 5em minmax(0, 1fr); }
+
+  .meikan-profile { grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: center; }
+  .meikan-logo--large { width: 120px; }
+  .meikan-profile .meikan-name { text-align: center; }
+  .meikan-profile__meta { flex-direction: column; align-items: center; margin: 8px 0 14px; font-size: 15px; }
+  .meikan-profile .meikan-links { grid-column: 1; width: 100%; }
+  .meikan-product { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+  .meikan-product__name { font-size: 19px; }
+}

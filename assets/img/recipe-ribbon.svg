@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="80" viewBox="0 0 40 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="recipe-card__illustration" clip-path="url(#clip0_0_59)">
+<path id="recipe-card__illustration-path" d="M39.8971 80.2686L20.1228 70.5087L0.36499 80.0962L0.841083 -29.0686L40.365 -28.8962L39.8971 80.2686Z" fill="#D94316"/>
+<path id="recipe-card__illustration-path_2" d="M5.61854 77.3873L3.63208 78.4052L4.09996 -29.0522L6.08642 -29.044L5.61854 77.3873Z" fill="#FCFCFC" fill-opacity="0.3"/>
+<path id="recipe-card__illustration-path_3" d="M35.2183 78.0276L37.1965 79.0537L37.6644 -28.9127L35.6861 -28.9209L35.2183 78.0276Z" fill="#FCFCFC" fill-opacity="0.3"/>
+</g>
+<defs>
+<clipPath id="clip0_0_59">
+<rect width="40" height="80" fill="white"/>
+</clipPath>
+</defs>
+</svg>

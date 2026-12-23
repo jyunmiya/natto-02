@@ -1,0 +1,394 @@
+@charset "UTF-8";
+/* =========================================================
+   プロジェクトについて（about/index.html）
+   公開中サイト https://www.ibaraki-natto-no1.jp/ のトップ（メインビジュアル・お知らせ以外）を移植。
+   デザインは公開サイトの style.css をそのまま写し、トップと被るクラス名に about- を付けている。
+   ヘッダー・フッター・タイトルエリアは新サイト（style.css / page.css）。
+   ========================================================= */
+.about {
+  --a-navy: #173a73; /* 文字の紺（新サイトの --navy） */
+  --a-bg-navy: var(--navy-2); /* 背景の青（ヘッダー下のタイトルエリアと同じ） */
+  --a-gold: #d49e14;
+  --a-white: #fff;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+  color: #333;
+  font-family: var(--ff-noto);
+}
+.about h2, .about p { margin: 0; }
+/* タイトルエリアの波線の直下から始まるので、上の余白を詰める */
+/* タイトルエリアからプロジェクト紹介まで青を途切れさせない（白い帯・曲線・波線をなくす） */
+.about .page-hero { padding-bottom: 0; }
+.about .page-hero::after { display: none; }
+
+/* =========================================================
+   PROJECT
+   ========================================================= */
+.about-project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 20px 150px;
+  overflow: hidden;
+}
+.about-project__bg { position: absolute; inset: 0; pointer-events: none; }
+.about-project__bg-curve { display: none;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: max(150%, 1600px);
+  height: 1050px;
+  transform: translateX(-50%);
+  background: var(--a-bg-navy);
+  border-radius: 50%;
+}
+.about-project__bg-base { position: absolute; left: 0; right: 0; top: 0; bottom: 30px; background: var(--a-bg-navy); }
+.about-project__bg-border {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  background: url("../img/wave.svg") 50% 0 / auto 100% repeat-x;
+  transform: scaleY(-1);
+}
+
+.about-project__inner { position: relative; width: 100%; max-width: 942px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.about-project__eyebrow { width: 116px; height: 30px; }
+.about-project__heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 30px;
+}
+.about-project__heading-deco { flex: none; width: 39px; height: 120px; }
+.about-project__heading-deco--left { transform: scaleX(-1); }
+.about-project__heading-text {
+  flex: 0 1 755px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  font-family: "Kaisei HarunoUmi", serif;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--a-white);
+}
+/* 「健康」→「健康長寿」で文字数が増えたため、Figma（33px / .06em）より詰めて1行に収める */
+.about-project__heading-sub { font-size: 30px; letter-spacing: .02em; white-space: nowrap; }
+.about-project__heading-main { font-size: 42px; letter-spacing: .06em; white-space: nowrap; }
+
+.about-project__card {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  padding: 60px;
+  background: var(--a-white);
+  border-radius: 10px;
+  filter: drop-shadow(0 10px 0 #e6e6e6);
+}
+.about-project__card-content {
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60px 60px;
+  background: #f1f1f1;
+  border: 10px solid #e6e6e6;
+  border-radius: 45px;
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  color: var(--a-navy);
+  text-align: center;
+}
+.about-project__lead { display: flex; align-items: flex-end; justify-content: center; gap: 20px; }
+.about-project__lead-deco { flex: none; width: 36.66px; height: 60.64px; }
+.about-project__lead-deco--right { transform: scaleX(-1); }
+.about-project__lead-lines {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 27px;
+  line-height: 1.3;
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+.about-project__lead-lines em { color: var(--a-gold); }
+.about-project__description,
+.about-project__goal {
+  font-size: 17px;
+  line-height: 2.1;
+  letter-spacing: .015em;
+}
+.about-project__description { padding-top: 50px; }
+.about-project__goal { padding: 40px 0 30px; }
+.about-project__goal br:not(.u-pc) { display: none; }
+.about-project__statement { font-size: 27px; line-height: 2.4; letter-spacing: .015em; }
+.about-project__statement-em {
+  padding-bottom: 12px;
+  background: radial-gradient(circle, var(--a-gold) 2.5px, transparent 2.6px) left bottom / 13px 5px repeat-x;
+}
+.about-project__stamp { position: absolute; right: 19.8px; bottom: 20.28px; width: 120px; height: 111.386px; object-fit: cover; }
+
+/* =========================================================
+   PILLARS
+   ========================================================= */
+.about-pillars { padding: 120px 0; overflow: hidden; }
+.about-pillar {
+  display: flex;
+  align-items: center;
+  gap: min(90px, 5.625vw);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 min(230px, 14.375vw) 0 min(120px, 7.5vw);
+}
+.about-pillar + .about-pillar { margin-top: 90px; }
+.about-pillar--quality { flex-direction: row-reverse; padding: 0 min(120px, 7.5vw) 0 min(230px, 14.375vw); }
+
+.about-pillar__media { position: relative; flex: 0 1 590px; aspect-ratio: 590 / 544; }
+.about-pillar__media-deco { position: absolute; top: 0; left: .85%; width: 98.3%; height: 100%; max-width: none; }
+.about-pillar--quality .about-pillar__media-deco { transform: scaleX(-1); }
+.about-pillar__image {
+  position: absolute;
+  left: 0;
+  top: 1.654%;
+  width: 100%;
+  height: 96.507%;
+  /* マスクはデータURIで埋め込む（外部SVGだと file:// で開いた際に Chrome がCORS制限で読み込めず、写真が全て隠れる） */
+  --pillar-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 590 525' preserveAspectRatio='none'%3E%3Cpath d='M1.79068 190.849C13.3977 94.6926 101.921 19.199 197.583 3.65155C293.245 -11.8959 391.691 23.7757 470.022 80.8054C514.631 113.291 555.155 154.168 575.719 205.364C608.161 286.175 583.263 384.305 521.95 446.159C460.637 508.012 367.939 534.104 281.638 522.191C127.986 500.967 -17.8986 353.794 1.79068 190.849Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--pillar-mask) no-repeat center / 100% 100%;
+  mask: var(--pillar-mask) no-repeat center / 100% 100%;
+}
+.about-pillar__image img { width: 100%; height: 100%; object-fit: cover; }
+/* 文字入りの画像（いばベジ＋納豆スタイル）：切り抜きで文字が欠けないよう、豆形の内側に全体を収める */
+.about-pillar__image--contain { background: var(--a-white); }
+.about-pillar__image--contain img { object-fit: contain; scale: 1.15; transition: scale .4s ease; } /* 画像自体の白い余白ぶん拡大（タイトル・ロゴが豆形の内側に収まる範囲） */
+/* 画像＋リンクボタン（健康長寿のみ）：画像の列をまとめ、ボタンを画像の下中央に置く */
+.about-pillar__visual { flex: 0 1 590px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.about-pillar__visual .about-pillar__media { flex: none; width: 100%; max-width: none; }
+.about-pillar__media--link { display: block; }
+/* マウスを乗せると豆形の内側に紺のオーバーレイ＋白文字（マスクの内側に置くので豆形に沿う）。タッチ端末では出さない */
+.about-pillar__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12%;
+  background: rgba(23, 58, 115, .85); /* --navy */
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: .04em;
+  text-align: center;
+  word-break: keep-all; /* 折り返すときは HTML の <wbr>（」の後）だけで改行 */
+  color: var(--a-white);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+/* 「はこちら」と外部リンクアイコンは離さない（アイコンだけが次の行に落ちないよう nowrap） */
+.about-pillar__overlay-tail { white-space: nowrap; }
+.about-pillar__overlay-tail::after {
+  content: "";
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: .4em;
+  vertical-align: -.15em;
+  background: url("../img/page/icon-external-circle-white.svg") no-repeat center / contain;
+}
+@media (hover: hover) {
+  .about-pillar__media--link:hover .about-pillar__overlay { opacity: 1; }
+  .about-pillar__media--link:hover .about-pillar__image--contain img { scale: 1.2; }
+}
+.about-pillar__link { align-self: center; }
+.about-pillar__link::after { background-image: url("../img/page/icon-external-circle.svg"); } /* 外部サイトなので矢印ではなく外部リンクのアイコン */
+.about-pillar__content { flex: 0 1 570px; min-width: 0; display: flex; align-items: flex-start; gap: 30px; }
+.about-pillar--quality .about-pillar__caption { order: -1; }
+.about-pillar__body { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 30px; }
+.about-pillar__heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: "Kaisei HarunoUmi", serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  color: var(--a-navy);
+}
+.about-pillar__heading::before {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 40px;
+  background: url("../img/page/heading-icon.svg") no-repeat center / contain;
+}
+.about-pillar__text { font-weight: 500; font-size: 17px; line-height: 2.1; letter-spacing: .015em; }
+.about-pillar__caption {
+  flex: none;
+  align-self: stretch;
+  width: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.about-pillar__caption span {
+  writing-mode: vertical-rl;
+  font-family: var(--ff-roboto);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: .06em;
+  text-transform: capitalize;
+  color: var(--a-gold);
+}
+.about-pillar__caption::after { content: ""; flex: 1 1 0; border-left: 2px dashed var(--a-gold); }
+
+
+/* 外部リンク用の一覧ボタン（新サイトの .more-link に外部アイコン） */
+.more-link--external { width: auto; gap: 20px; }
+.more-link--external::after { background-image: url("../img/page/icon-external-white-circle.svg"); }
+@media (hover: hover) and (min-width: 768px) {
+  .more-link--external:hover::after { background-image: url("../img/page/icon-external-circle-navy.svg"); translate: none; }
+}
+
+/* スクロールで出る所の遅れ（公開サイトの top-csp.css と同じ） */
+.about-project__heading { --reveal-delay: .1s; }
+.about-project__lead { --reveal-delay: .2s; }
+.about-project__description { --reveal-delay: .3s; }
+.about-project__goal { --reveal-delay: .4s; }
+.about-project__statement { --reveal-delay: .5s; }
+.about-project__stamp { --reveal-delay: .7s; }
+.about-pillar__body { --reveal-delay: .15s; }
+.about-pillar__caption { --reveal-delay: .35s; }
+.about-pillar__link { --reveal-delay: .6s; }
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .about-project__heading-sub { font-size: min(30px, 3.1vw); }
+  .about-project__heading-main { font-size: 34px; }
+  .about-project__card { padding: 40px; }
+  .about-project__card-content { padding: 40px 30px 80px; min-height: 0; }
+  .about-project__lead-lines { font-size: 24px; }
+  .about-project__statement { font-size: 22px; }
+  .about-project__description br, .about-project__goal br { display: none; }
+
+  .about-pillar,
+  .about-pillar--quality { flex-direction: column; padding: 0 5vw; gap: 40px; }
+  .about-pillar__media,
+  .about-pillar__visual { flex: none; width: min(590px, 100%); }
+  .about-pillar__content { flex: none; width: min(680px, 100%); }
+  .about-pillar--quality .about-pillar__caption { order: 0; }
+}
+
+@media (max-width: 767px) {
+  .about-project { padding: 60px 0; }
+  .about-project__bg-curve { width: 150%; height: 255.938px; }
+  .about-project__bg-base { top: 0; bottom: 20px; }
+  .about-project__bg-border { height: 20px; }
+  .about-project__inner { gap: 10px; padding: 0 10px; }
+  .about-project__eyebrow { width: 77px; height: 20px; }
+  .about-project__heading { align-items: flex-end; gap: 0; padding-bottom: 25px; }
+  .about-project__heading-deco { width: 22.642px; height: 70px; }
+  .about-project__heading-text { flex: none; gap: 10px; white-space: nowrap; }
+  .about-project__heading-sub { font-size: min(14px, 3.6vw); letter-spacing: 0; }
+  .about-project__heading-main { font-size: 26px; letter-spacing: .03em; }
+
+  .about-project__card { padding: 20px; }
+  .about-project__card-content {
+    min-height: 0;
+    padding: 30px 15px 60px;
+    border-width: 5px;
+    border-radius: 30px;
+    text-align: left;
+  }
+  .about-project__lead { width: 100%; justify-content: space-between; gap: 0; }
+  .about-project__lead-deco { width: 24.44px; height: 40.42px; }
+  .about-project__lead-lines { gap: 5px; font-size: 19px; }
+  .about-project__description,
+  .about-project__goal { font-weight: 500; font-size: 15px; line-height: 1.8; }
+  .about-project__description { padding-top: 30px; }
+  .about-project__goal { padding: 10px 0 25px; }
+  .about-project__goal br:not(.u-pc) { display: inline; }
+  .about-project__statement { font-size: 19px; line-height: 1.8; }
+  .about-project__statement-em { padding: 0; background: none; }
+  .about-project__stamp { right: 10px; bottom: 10.46px; width: 75px; height: 69.616px; }
+
+  /* PILLARS */
+  .about-pillars { padding: 60px 0; }
+  .about-pillar,
+  .about-pillar--quality { flex-direction: column; gap: 40px; padding: 0; }
+  .about-pillar__media,
+  .about-pillar__visual { flex: none; width: 350px; max-width: calc(100% - 40px); }
+  .about-pillar__visual { gap: 20px; }
+  .about-pillar__overlay { font-size: 16px; }
+  .about-pillar__content { flex: none; width: 100%; gap: 20px; padding: 0 20px; }
+  .about-pillar--quality .about-pillar__caption { order: 0; }
+  .about-pillar--quality .about-pillar__media-deco { transform: none; }
+  .about-pillar__body { gap: 10px; }
+  .about-pillar__heading { font-size: 29px; }
+  .about-pillar__heading::before { width: 22.857px; height: 30px; }
+  .about-pillar__text { font-size: 15px; line-height: 1.8; }
+  .about-pillar__caption { width: 16px; }
+  .about-pillar__caption span { font-size: 12px; }
+  .more-link--external { width: auto; max-width: 100%; padding: 0 12px 0 18px; font-size: 15px; gap: 10px; }
+}
+
+/* =========================================================
+   新サイトに合わせた調整（ui-designer のレビュー反映）
+   - タイトルエリアと見出しの間を詰め、見出しを一段小さく
+   - 白いカードの二重枠を軽く / カード下の余白を詰める
+   - 3本柱を中央揃えのグリッドに / 本文を新サイトの紺に
+   ========================================================= */
+.about { color: var(--a-navy); }
+.about .page-title { padding-bottom: 30px; }
+.about-project { padding: 56px 20px 100px; }
+.about-project__heading-main { font-size: 36px; }
+.about-project__card { padding: 40px; border-radius: 20px; }
+.about-project__card-content {
+  min-height: 0;
+  padding: 64px 60px 140px; /* 下はスタンプ（120px）の分 */
+  border-width: 6px;
+  border-radius: 30px;
+}
+.about-pillars { padding-top: 100px; }
+.about-pillar,
+.about-pillar--quality { max-width: 1200px; gap: 80px; padding: 0 40px; }
+.about-pillar__content { flex: 0 1 520px; }
+.about-pillar + .about-pillar { margin-top: 120px; }
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .about-project__heading-main { font-size: 34px; }
+  .about-project__card-content { padding: 40px 30px 80px; }
+  .about-pillar,
+  .about-pillar--quality { padding: 0 5vw; gap: 40px; }
+}
+@media (max-width: 767px) {
+  .about-project { padding: 28px 12px 50px; }
+  .about-project__heading-main { font-size: 23px; }
+  .about-project__card { padding: 12px; }
+  .about-project__card-content { padding: 30px 18px 88px; border-width: 5px; }
+  .about-pillar,
+  .about-pillar--quality { gap: 40px; padding: 0; }
+  .about-pillar + .about-pillar { margin-top: 72px; }
+}
+
+/* 知事の動画（縦型）。「消費量」の上 */
+.about-movie { padding: 80px 20px 0; }
+.about-movie__frame { width: min(360px, 100%); aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden; border-radius: 20px; background: #000; box-shadow: 0 10px 24px rgba(23, 58, 115, .16); }
+.about-movie__frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.about-movie + .about-pillars { padding-top: 90px; }
+@media (max-width: 767px) {
+  .about-movie { padding-top: 50px; }
+  .about-movie__frame { width: min(300px, 100%); border-radius: 14px; }
+  .about-movie + .about-pillars { padding-top: 60px; }
+}

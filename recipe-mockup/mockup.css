@@ -1,0 +1,441 @@
+@charset "UTF-8";
+/* =========================================================
+   レシピ詳細ページ（レシピコンテストの投稿レシピ）ブラッシュアップ案
+   ・新サイトの style.css / page.css の後に読む
+   ・既存の class（recipe-site.css）をそのまま使い、見た目だけを差し替える
+   ・追加した class は「recipe-recipe__section--point / --health / --tips / --ingredients / --steps」
+     「recipe-recipe__profile」「recipe-share__buttons」「recipe-vote-float」のみ
+   ブレイクポイント：1024px 以上 = 2 カラム（右に投票パネル）／ 767px 以下 = SP
+   ========================================================= */
+
+.recipe-page {
+  --r-navy: var(--navy);      /* #173A73 */
+  --r-blue: var(--navy-2);    /* #2A4F8B */
+  --r-orange: var(--gold);    /* #CC6529 */
+  --r-red: var(--red);        /* #D94316 */
+  --r-brown: var(--brown);    /* #B0673E */
+  --r-brown-txt: var(--brown-txt);
+  --r-gold: #d49e14;
+  --r-cream: #fbf3e6;         /* 茶 #B0673E を薄めた地色 */
+  --r-cream-line: #ead8bd;
+  --r-text: #2b3343;
+  --r-sub: #5a6170;
+  background: var(--white);
+}
+
+/* 応募者が書いた文（recipe-site.css と同じ指定。端末の書体・長い英数字も折り返す） */
+.recipe-user-text { font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+
+/* ---------- タイトル（青い帯。新サイトの下層と同じ） ---------- */
+.recipe-page .page-title { padding: 70px 20px 34px; }
+.recipe-page .page-title__text {
+  max-width: 1000px;
+  align-items: flex-start;
+  font-size: clamp(30px, 2.6vw, 40px);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.recipe-page .page-title__text::before { margin-top: .2em; }
+.recipe-page .page-title__text .recipe-user-text { min-width: 0; font-weight: 700; letter-spacing: .04em; }
+.recipe-page .breadcrumb { max-width: 1180px; }
+.recipe-page .breadcrumb__item { min-width: 0; }
+
+/* ---------- 本体の幅 ---------- */
+.recipe-wrap { max-width: 1180px; margin: 0 auto; padding: 60px 20px 120px; }
+
+/* ---------- いまの時期のお知らせ（投票受付中） ---------- */
+.recipe-phase {
+  margin: 0 0 30px;
+  padding: 14px 24px;
+  font-family: var(--ff-zen);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--r-navy);
+  background: var(--r-cream);
+  border: 2px dashed var(--r-cream-line);
+  border-radius: 12px;
+}
+.recipe-phase .phrase { display: block; }
+/* 先頭の「投票受付中！」を赤い札に（白字 4.3:1 のため 19px 太字＝大きい文字の基準 3:1 以上で使う） */
+.recipe-phase--voting .phrase > span:first-child {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 0 14px;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--white);
+  background: var(--r-red);
+  border-radius: 999px;
+}
+.recipe-phase--accepting { color: var(--r-brown-txt); }
+.recipe-phase--closed { color: #333; background: #f0f0f0; border-color: #ddd; }
+.recipe-phase--announced { color: var(--white); background: var(--r-navy); border-color: var(--r-navy); }
+
+/* ---------- レシピ本体のカード ---------- */
+.recipe-recipe.page-card {
+  max-width: none;
+  margin: 0;
+  padding: 50px;
+  color: var(--r-text);
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 0 0 1px rgba(23, 58, 115, .06), 0 10px 30px rgba(23, 58, 115, .06);
+}
+
+/* 写真：投稿写真は縦横比がまちまちなので、枠は 4:3 に固定し、写真は切らずに収める（contain）。
+   余白はクリーム色＋点の模様。右上は TOP のレシピカードと同じリボン */
+.recipe-recipe__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 18px;
+  background-color: var(--r-cream);
+  background-image: radial-gradient(rgba(176, 103, 62, .18) 1.5px, transparent 1.6px);
+  background-size: 16px 16px;
+}
+.recipe-recipe__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.recipe-recipe__photo::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 24px;
+  width: 44px;
+  height: 88px;
+  background: url("../assets/img/recipe-ribbon.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* ---------- 右の投票パネル ---------- */
+.recipe-recipe__info { display: flex; flex-direction: column; gap: 20px; }
+.recipe-recipe__profile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 18px;
+  border-bottom: 2px dashed var(--r-cream-line);
+}
+.recipe-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+.recipe-cat { display: inline-block; padding: 3px 14px; font-family: var(--ff-zen); font-size: 14px; font-weight: 700; line-height: 1.6; color: #fff; border-radius: 999px; }
+.recipe-cat--otsumami { background: #8e2d4f; }
+.recipe-cat--okazu { background: var(--r-navy); }
+.recipe-cat--healthy { background: #2d6e4e; }
+.recipe-cat--student { background: #1b5f9e; }
+.recipe-badge { display: inline-block; padding: 3px 12px; font-size: 13px; font-weight: 700; color: #6b4a00; background: #ffe7a3; border: 1px solid var(--r-gold); border-radius: 999px; }
+.recipe-recipe__name { margin: 0; font-size: 14px; line-height: 1.6; color: var(--r-sub); }
+.recipe-recipe__name .recipe-user-text { display: block; margin-top: 2px; font-size: 18px; font-weight: 700; color: var(--r-navy); }
+
+/* 投票：パネルの主役。赤地＋白字（21px 太字）＋立体の影＋破線の内枠（.more-link と同じ作り） */
+.recipe-vote {
+  padding: 22px 18px 18px;
+  background: var(--r-cream);
+  border-radius: 16px;
+}
+.recipe-vote__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 68px;
+  padding: 12px 20px;
+  font-family: var(--ff-zen);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: .02em;
+  color: var(--white);
+  text-align: center;
+  background: var(--r-red);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #9c2e0c;
+  transition: translate .15s, box-shadow .15s, background-color .2s;
+}
+.recipe-vote__button::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed rgba(252, 252, 252, .3);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.recipe-vote__button::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: url("../assets/img/icon-arrow-white.svg") center / contain no-repeat;
+}
+.recipe-vote__button:active { translate: 0 3px; box-shadow: 0 2px 0 #9c2e0c; }
+@media (hover: hover) {
+  .recipe-vote__button:hover { background: #e4511f; }
+}
+.recipe-vote__small { margin: 16px 0 0; font-size: 13px; line-height: 1.75; color: var(--r-brown-txt); }
+.recipe-vote__small .phrase { display: block; }
+.recipe-vote__done { margin: 0; font-family: var(--ff-zen); font-size: 18px; font-weight: 700; line-height: 1.7; color: var(--r-red); text-align: center; }
+.recipe-vote__off { margin: 0; font-weight: 700; color: var(--r-sub); text-align: center; }
+
+/* シェア：ボタンは小さめに横並び（端末の共有が無いときはコピー 1 つで全幅）。説明文は小さく */
+.recipe-share { display: flex; flex-direction: column; gap: 10px; }
+.recipe-share__title { margin: 0; font-family: var(--ff-zen); font-size: 14px; font-weight: 700; color: var(--r-navy); }
+.recipe-share__buttons { display: flex; flex-direction: column; gap: 8px; }
+.recipe-share__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 14px;
+  font-family: var(--ff-zen);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--white);
+  background: var(--r-navy);
+  border: 2px solid var(--r-navy);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.recipe-share__main--outline { color: var(--r-navy); background: var(--white); }
+@media (hover: hover) {
+  .recipe-share__main:hover { color: var(--r-navy); background: #eef1f7; }
+}
+.recipe-share__main:focus-visible { outline: 3px solid var(--r-orange); outline-offset: 2px; }
+.recipe-share__hint { margin: 0; font-size: 12px; line-height: 1.7; color: var(--r-sub); }
+.recipe-share__hint--ok { font-size: 13px; font-weight: 700; color: #2d6e4e; }
+
+/* ---------- 本文の欄 ---------- */
+.recipe-recipe__section { padding: 0; border: 0; }
+.recipe-recipe__section p { margin: 0; font-size: 16px; line-height: 1.95; }
+.recipe-recipe__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: var(--ff-zen);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .05em;
+  color: var(--r-navy);
+}
+.recipe-recipe__heading::before {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 22px;
+  background: url("../assets/img/page/heading-icon.svg") center / contain no-repeat;
+}
+
+/* ポイント 2 つ：薄い地色の囲み。2 つ並ぶときは横並び（PC） */
+.recipe-recipe__section--point {
+  padding: 24px 26px;
+  background: var(--r-cream);
+  border-radius: 16px;
+}
+.recipe-recipe__section--point .recipe-recipe__heading { margin-bottom: 10px; font-size: 18px; }
+.recipe-recipe__section--point p { font-size: 15px; line-height: 1.9; }
+.recipe-recipe__section--health { background: #eef5f0; }
+.recipe-recipe__section--health .recipe-recipe__heading { color: #23573d; }
+
+/* 材料：罫線のノート風（行の高さに罫線を合わせる。行数・折り返しに関係なく揃う） */
+.recipe-recipe__section--ingredients p {
+  --lh: 2.6em;
+  padding: 0 4px;
+  line-height: var(--lh);
+  background-image: linear-gradient(to bottom, transparent calc(var(--lh) - 1px), var(--r-cream-line) calc(var(--lh) - 1px));
+  background-size: 100% var(--lh);
+  border-top: 1px solid var(--r-cream-line);
+}
+
+/* 作り方：番号の丸＋縦の点線でつなぐ */
+.recipe-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.recipe-steps__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 0 0 22px;
+}
+.recipe-steps__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  bottom: 4px;
+  left: 19px;
+  border-left: 2px dotted rgba(23, 58, 115, .3);
+}
+.recipe-steps__item:last-child { padding-bottom: 0; }
+.recipe-steps__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-family: var(--ff-roboto);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--r-navy);
+  border-radius: 50%;
+}
+.recipe-steps__text { padding-top: 6px; font-size: 16px; line-height: 1.85; }
+
+/* ---------- 一覧へのボタン（新サイトの .more-link と同じ作り。文が長いので幅は可変） ---------- */
+.recipe-center { margin: 60px 0 0; text-align: center; }
+.recipe-site-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 100%;
+  min-height: 64px;
+  padding: 12px 24px 12px 36px;
+  font-family: var(--ff-zen);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .03em;
+  color: var(--white);
+  background: var(--r-navy);
+  border: 0;
+  border-radius: 999px;
+  transition: background-color .25s, color .25s, box-shadow .25s;
+}
+.recipe-site-button::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed rgba(252, 252, 252, .2);
+  border-radius: 999px;
+  pointer-events: none;
+}
+.recipe-site-button::after {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background: url("../assets/img/icon-arrow-white.svg") center / contain no-repeat;
+  transition: translate .25s;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .recipe-site-button:hover { color: var(--r-navy); background: var(--white); box-shadow: inset 0 0 0 2px var(--r-navy); }
+  .recipe-site-button:hover::before { border-color: rgba(23, 58, 115, .3); }
+  .recipe-site-button:hover::after { background-image: url("../assets/img/icon-arrow-navy.svg"); translate: 3px 0; }
+}
+
+/* ---------- 画面下の投票ボタン（提案。1023px 以下で、本来のボタンが見えないときだけ） ---------- */
+.recipe-vote-float {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(252, 252, 252, .94);
+  box-shadow: 0 -4px 16px rgba(23, 58, 115, .12);
+  translate: 0 110%;
+  visibility: hidden;
+  transition: translate .3s ease, visibility 0s linear .3s;
+}
+.recipe-vote-float.is-show { translate: none; visibility: visible; transition: translate .3s ease; }
+.recipe-vote__button--float { min-height: 54px; max-width: 480px; margin: 0 auto; font-size: 18px; box-shadow: 0 4px 0 #9c2e0c; }
+@media (min-width: 1024px) { .recipe-vote-float { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .recipe-vote-float, .recipe-vote-float.is-show { transition: none; } }
+
+/* =========================================================
+   PC（1024px 以上）：左に写真と本文、右に投票パネル（読み進めても追従）
+   HTML の並びはそのまま（.recipe-recipe__head を display: contents にして、
+   写真・パネル・各欄を 1 つのグリッドに置く）
+   ========================================================= */
+@media (min-width: 1024px) {
+  .recipe-recipe.page-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 350px;
+    column-gap: 30px;
+    row-gap: 0;
+    align-items: start;
+  }
+  .recipe-recipe__head { display: contents; }
+  .recipe-recipe__photo { grid-column: 1 / 3; grid-row: 1; }
+  .recipe-recipe__info {
+    grid-column: 3;
+    grid-row: 1 / span 6;
+    align-self: start;
+    position: sticky;
+    top: 90px; /* 固定ヘッダー（60px）の下 */
+    margin-left: 10px;
+  }
+  .recipe-recipe__section { grid-column: 1 / 3; margin-top: 50px; }
+  .recipe-recipe__section--point { margin-top: 30px; align-self: stretch; }
+  /* ポイントが 2 つ続くときだけ横並び */
+  .recipe-recipe__section--point:has(+ .recipe-recipe__section--point) { grid-column: 1; grid-row: 2; }
+  .recipe-recipe__section--point + .recipe-recipe__section--point { grid-column: 2; grid-row: 2; }
+}
+
+/* タブレット（768〜1023px）：1 カラム。写真の下に投票パネル */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .recipe-wrap { padding: 50px 5vw 100px; }
+  .recipe-recipe.page-card { padding: 40px; }
+  .recipe-recipe__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; margin-bottom: 0; }
+  .recipe-recipe__section { margin-top: 40px; }
+  .recipe-recipe__section--point + .recipe-recipe__section--point { margin-top: 16px; }
+}
+
+/* =========================================================
+   SP（767px 以下）
+   ========================================================= */
+@media (max-width: 767px) {
+  .recipe-page .page-title { padding: 40px 20px 22px; }
+  .recipe-page .page-title__text { font-size: 24px; letter-spacing: .02em; }
+  .recipe-page .page-title__text::before { width: 18px; height: 24px; margin-top: .25em; }
+
+  .recipe-wrap { padding: 36px 12px 60px; }
+
+  .recipe-phase { padding: 12px 16px; font-size: 14px; line-height: 1.7; border-radius: 10px; }
+  .recipe-phase--voting .phrase > span:first-child { display: table; margin: 0 0 6px; padding: 0 12px; font-size: 19px; }
+
+  .recipe-recipe.page-card { margin: 0; padding: 0 0 30px; border-radius: 16px; overflow: hidden; }
+  .recipe-recipe__head { display: block; }
+  /* 写真はカードの幅いっぱい（角はカードの角丸に合わせる） */
+  .recipe-recipe__photo { border-radius: 0; }
+  .recipe-recipe__photo::after { right: 14px; width: 32px; height: 64px; }
+  .recipe-recipe__info { gap: 18px; padding: 20px 18px 0; }
+  .recipe-recipe__name .recipe-user-text { font-size: 17px; }
+
+  .recipe-vote { padding: 20px 16px 16px; }
+  .recipe-vote__button { min-height: 62px; font-size: 20px; padding: 12px 20px; }
+  .recipe-vote__small { font-size: 12.5px; }
+
+  .recipe-share__main { min-height: 44px; font-size: 14px; }
+
+  .recipe-recipe__section { margin: 36px 18px 0; }
+  .recipe-recipe__section--point { margin-top: 30px; padding: 20px 18px; }
+  .recipe-recipe__section--point + .recipe-recipe__section--point { margin-top: 12px; }
+  .recipe-recipe__heading { font-size: 20px; margin-bottom: 14px; }
+  .recipe-recipe__section--point .recipe-recipe__heading { font-size: 17px; }
+  .recipe-recipe__section p { font-size: 15.5px; }
+
+  .recipe-steps__item { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding-bottom: 18px; }
+  .recipe-steps__item:not(:last-child)::before { top: 38px; left: 16px; }
+  .recipe-steps__num { width: 34px; height: 34px; font-size: 16px; }
+  .recipe-steps__text { padding-top: 3px; font-size: 15.5px; line-height: 1.8; }
+
+  .recipe-center { margin-top: 40px; }
+  .recipe-site-button { min-height: 56px; padding: 10px 18px 10px 24px; font-size: 16px; gap: 10px; }
+  .recipe-site-button::before { border-width: 1px; }
+  .recipe-site-button::after { width: 15px; height: 15px; }
+}
+
+/* 定型文の .phrase は <wbr> の位置でだけ改行する（「でき／ます。」のような泣き別れを防ぐ） */
+.recipe-page .phrase { word-break: keep-all; overflow-wrap: anywhere; }

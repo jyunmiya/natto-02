@@ -1,0 +1,6 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- 外部サイトアイコン（白抜き版：紺のオーバーレイ上で使う。icon-external-circle.svg の色を反転） -->
+<rect width="20" height="20" rx="10" fill="white"/>
+<path d="M9.5 6.5H6.5V13.5H13.5V10.5" stroke="#2A3D8B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.5 10.5L14 6M11 6H14V9" stroke="#2A3D8B" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

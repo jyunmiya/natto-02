@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="580" height="544" viewBox="0 0 580 544" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<path id="pillar__image-decoration" d="M559.358 77.9422C525.777 6.47593 445.584 -23.2162 374.367 20.3512C310.438 59.4612 334.733 131.134 294.465 183.577C231.053 266.158 164.938 224.61 97.1805 248.593C42.5762 267.919 10.7991 311.235 2.06263 362.807C-9.16993 429.107 24.7411 510.294 121.844 535.006C174.431 548.391 267.712 550.043 338.503 517.435C430.439 475.087 511.563 399.227 552.859 306.268C582.696 239.104 590.844 154.072 562.494 85.0894C561.499 82.664 560.451 80.2837 559.352 77.9551L559.358 77.9422Z" fill="url(#pattern0_0_51)"/>
+<defs>
+<pattern id="pattern0_0_51" patternUnits="userSpaceOnUse" patternTransform="matrix(15 0 0 15 -5.51176e-09 4.45244e-08)" preserveAspectRatio="none" viewBox="0 0 15 15" width="1" height="1">
+<g id="pattern0_0_51_inner">
+<g id="shadow_pattern">
+<g id="Group">
+<g id="Vector">
+</g>
+<path id="Vector_2" d="M7.49543 5.86932C6.60063 5.86932 5.86938 6.59094 5.86938 7.49537C5.86938 8.39979 6.60063 9.12141 7.49543 9.12141C8.39023 9.12141 9.12147 8.39979 9.12147 7.49537C9.12147 6.59094 8.39023 5.86932 7.49543 5.86932Z" fill="#D49E14" fill-opacity="0.8"/>
+<path id="Vector_3" d="M15.0001 1.6261V6.10352e-05H13.374C13.374 0.894866 14.1052 1.6261 15.0001 1.6261Z" fill="#D49E14" fill-opacity="0.8"/>
+<path id="Vector_4" d="M15.0001 13.3643C14.1052 13.3643 13.374 14.0956 13.374 14.9904H15.0001V13.3643Z" fill="#D49E14" fill-opacity="0.8"/>
+<path id="Vector_5" d="M0 13.3643V14.9904H1.62605C1.62605 14.0956 0.894805 13.3643 0 13.3643Z" fill="#D49E14" fill-opacity="0.8"/>
+<path id="Vector_6" d="M1.62605 0H0V1.62604C0.894805 1.62604 1.62605 0.894805 1.62605 0Z" fill="#D49E14" fill-opacity="0.8"/>
+</g>
+</g>
+</g>
+</pattern></defs>
+</svg>

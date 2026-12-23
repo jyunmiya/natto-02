@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>レシピを応募する | いばらき納豆 レシピコンテスト</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kaisei+HarunoUmi:wght@700&family=Noto+Sans+JP:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/page.css">
+  <link rel="stylesheet" href="mockup.css">
+  <link rel="stylesheet" href="recipe-pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ============ ヘッダー ============ -->
+<header class="site-header" id="top">
+  <!-- PC：左上のロゴ（台形の白背景） -->
+  <a class="site-brand" href="../index.html" aria-label="いばらき納豆 日本一奪還プロジェクト トップへ">
+    <img class="site-brand__bg" src="../assets/img/brand-bg.svg" alt="" width="345" height="180">
+    <img class="site-brand__logo" src="../assets/img/brand-logo-fill.svg" alt="いばらき納豆 日本一奪還プロジェクト" width="284" height="80">
+  </a>
+
+  <!-- PC：グローバルナビ -->
+  <div class="site-header__inner">
+    <nav class="site-header__nav" aria-label="グローバルナビゲーション">
+      <ul class="gnav">
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="../about/index.html">プロジェクトについて</a></li>
+        <li><a href="../appeal/index.html">特集 納豆の魅力を知る</a></li>
+        <li><a href="../index.html#news">トピックス</a></li>
+        <li><a class="is-nav-disabled" aria-disabled="true">茨城納豆名鑑</a></li>
+      </ul>
+    </nav>
+    <ul class="sns-links" aria-label="公式SNS">
+      <li><a class="sns-links__link" href="https://x.com/ibaraki710no1" target="_blank" rel="noopener" aria-label="X（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      <li><a class="sns-links__link" href="https://www.instagram.com/ibaraki_natto_no1/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></li>
+    </ul>
+    <div class="site-header__actions">
+      <a class="header-action header-action--pledge" href="#">
+        <span class="header-action__inner">
+          <img class="header-action__deco" src="../assets/img/header-pledge-deco.svg" alt="" width="31" height="28">
+          <span class="header-action__label">平日納豆<br>1パック宣言</span>
+          <img class="header-action__icon" src="../assets/img/header-pledge-icon.svg" alt="" width="15" height="15">
+        </span>
+      </a>
+      <a class="header-action header-action--contest" href="recipe-new.html">
+        <span class="header-action__inner">
+          <img class="header-action__deco header-action__deco--contest" src="../assets/img/header-contest-deco.svg" alt="" width="23" height="31">
+          <span class="header-action__label">レシピ<br>コンテスト</span>
+          <img class="header-action__icon" src="../assets/img/header-contest-icon.svg" alt="" width="15" height="15">
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- SP：ロゴ＋ハンバーガー -->
+  <div class="sp-header">
+    <a class="sp-header__logo" href="../index.html"><img src="../assets/img/header-logo-sp.svg" alt="いばらき納豆 日本一奪還プロジェクト" width="124" height="35"></a>
+    <ul class="sns-links" aria-label="公式SNS">
+      <li><a class="sns-links__link" href="https://x.com/ibaraki710no1" target="_blank" rel="noopener" aria-label="X（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      <li><a class="sns-links__link" href="https://www.instagram.com/ibaraki_natto_no1/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></li>
+    </ul>
+    <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="メニューを開く">
+      <span class="menu-toggle__line"></span><span class="menu-toggle__line"></span><span class="menu-toggle__line"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ SP メニュー ============ -->
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu__header">
+    <a class="sp-header__logo" href="../index.html"><img src="../assets/img/header-logo-sp.svg" alt="いばらき納豆 日本一奪還プロジェクト" width="124" height="35"></a>
+    <ul class="sns-links" aria-label="公式SNS">
+      <li><a class="sns-links__link" href="https://x.com/ibaraki710no1" target="_blank" rel="noopener" aria-label="X（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      <li><a class="sns-links__link" href="https://www.instagram.com/ibaraki_natto_no1/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></li>
+    </ul>
+    <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="true" aria-label="メニューを閉じる">
+      <span class="menu-toggle__line"></span><span class="menu-toggle__line"></span><span class="menu-toggle__line"></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" aria-label="メニュー">
+    <ul class="mobile-nav__list">
+      <li class="mobile-nav__item"><a class="mobile-nav__link" href="../about/index.html">プロジェクトについて</a></li>
+      <li class="mobile-nav__item"><a class="mobile-nav__link" href="../appeal/index.html">特集 納豆の魅力を知る</a></li>
+      <li class="mobile-nav__item"><a class="mobile-nav__link" href="../index.html#news">トピックス</a></li>
+      <li class="mobile-nav__item">
+        <a class="mobile-nav__link is-nav-disabled" aria-disabled="true">茨城納豆名鑑</a>
+        <ul class="mobile-nav__sub">
+          <li><a class="is-nav-disabled" aria-disabled="true">お店で食べる</a></li>
+          <li><a class="is-nav-disabled" aria-disabled="true">作り手を知る</a></li>
+          <li><a class="is-nav-disabled" aria-disabled="true">商品を探す</a></li>
+        </ul>
+      </li>
+      <li class="mobile-nav__item">
+        <a class="mobile-nav__link" href="#">平日納豆1パック宣言</a>
+        <ul class="mobile-nav__sub">
+          <li><a href="#">個人宣言フォーム</a></li>
+          <li><a href="#">企業・団体宣言フォーム</a></li>
+        </ul>
+      </li>
+      <li class="mobile-nav__item">
+        <a class="mobile-nav__link" href="recipe-new.html">レシピコンテスト</a>
+        <ul class="mobile-nav__sub">
+          <li><a href="recipe-new.html">レシピ投稿フォーム</a></li>
+          <li><a href="ichiran-new.html">投稿レシピ一覧</a></li>
+          <li><a href="#">受賞レシピ一覧</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+  <div class="mobile-menu__join">
+    <div class="participation participation--menu">
+      <p class="participation__lead"><span>プロジェクトに<br>参加しよう！</span></p>
+      <div class="participation__cards">
+        <a class="campaign-card" href="#">
+          <span class="campaign-card__visual"><img src="../assets/img/campaign-pledge.png" alt="平日 納豆を1パック以上食べよう！宣言" width="460" height="305" loading="lazy"></span>
+          <span class="campaign-card__link">平日納豆1パック宣言に参加する</span>
+        </a>
+        <a class="campaign-card" href="#">
+          <span class="campaign-card__visual"><img src="../assets/img/campaign-contest.jpg" alt="レシピコンテスト" width="460" height="305" loading="lazy"></span>
+          <span class="campaign-card__link">レシピコンテストに参加する</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="page recipe-page recipe-entry">
+    <div class="page-hero">
+    <div class="page-title">
+      <p class="page-title__en" aria-hidden="true">Recipe Contest</p>
+      <h1 class="page-title__text" id="contest-title"><span>いばらき納豆<br class="u-sp">レシピコンテスト2026</span></h1>
+    </div>
+
+
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+  <ol class="breadcrumb__list">
+    <li class="breadcrumb__item"><a href="../index.html">TOP</a></li>
+    <li class="breadcrumb__item" aria-current="page">レシピコンテスト</li>
+  </ol>
+</nav>
+
+  <section class="contest-intro" aria-labelledby="contest-title">
+    <div class="contest-intro__body">
+      <p class="contest-intro__catch">平日１パックじゃ足りなくなるかも？<br>消費拡大したくなる！</p>
+      <div class="contest-intro__text">
+        <p>納豆の消費拡大を目指す茨城県では、従来のごはんにかけて食べる「納豆ごはん」以外にも美味しい納豆の食べ方を共有したい！ということでレシピコンテストを開催することにしました。</p>
+        <p>ぜひ皆さんのとっておきの納豆レシピを投稿してください。</p>
+        <p>各部門の最優秀賞・優秀賞受賞レシピには豪華賞品をご用意。茨城県の公式納豆レシピの称号も手にできます。応募レシピは内容を確認したうえで公式WEBサイトに随時掲載する予定です。一次審査は皆さんの人気投票で！最終審査は食のプロによる実食審査で行われます。</p>
+      </div>
+    </div>
+    <div class="contest-intro__visual"><img src="../assets/img/campaign-contest.jpg" alt="" width="920" height="610" loading="lazy"></div>
+    <ul class="contest-intro__actions">
+      <li><a class="recipe-site-button" href="ichiran-new.html">応募されたレシピを見る</a></li>
+    </ul>
+  </section>
+  </div>
+
+<!-- ============ コンテスト概要（原稿 content-public.txt のまま。■【】≪≫ は見出しの記号として扱う） ============ -->
+<div class="contest">
+
+  <section class="contest-detail" aria-labelledby="contest-detail-title">
+    <h2 class="contest-detail__title" id="contest-detail-title">詳細</h2>
+    <p class="contest-detail__lead">納豆ごはん以外の美味しい納豆の食べ方をぜひ投稿してください。投稿していただいたレシピは条件の検査後、随時WEBサイトに公開していきます。また、メールマガジンやSNSでもご紹介していく予定です。</p>
+
+    <nav class="contest-nav" aria-labelledby="contest-detail-title">
+      <ul class="contest-nav__list">
+        <li><a href="#prize">賞品</a></li>
+        <li><a href="#schedule">応募期間・審査日程</a></li>
+        <li><a href="#judges">審査員（予定）</a></li>
+        <li><a href="#criteria">審査基準</a></li>
+        <li><a href="#conditions">応募必須条件</a></li>
+        <li class="contest-nav__item--form"><a href="#form">応募フォーム</a></li>
+      </ul>
+    </nav>
+
+    <!-- 賞品 -->
+    <section class="contest-block" id="prize" aria-labelledby="prize-title">
+      <h3 class="contest-block__title" id="prize-title">賞品</h3>
+      <div class="prize-all">
+        <h4 class="prize-all__title">全部門</h4>
+        <p class="prize-all__text">「受賞レシピは特設ページに殿堂入りとして掲載」「県公式SNSやパンフレットで大々的に紹介(予定)」。</p>
+      </div>
+      <ul class="prize-list">
+        <li class="prize-card prize-card--otsumami">
+          <div class="prize-card__head">
+            <h4 class="prize-card__name">おつまみ部門</h4>
+            <p class="prize-card__hint">日本酒のお供にぴったりの納豆レシピ</p>
+          </div>
+          <dl class="prize-card__awards">
+            <div class="prize-card__award prize-card__award--top"><dt>最優秀部門賞</dt><dd>いばらきの地酒＆おつまみセット（5万円相当）</dd></div>
+            <div class="prize-card__award"><dt>優秀賞</dt><dd>いばらきの地酒セット／うまい茨城地酒決定戦受賞酒（2万円相当）</dd></div>
+          </dl>
+        </li>
+        <li class="prize-card prize-card--okazu">
+          <div class="prize-card__head">
+            <h4 class="prize-card__name">おかず部門</h4>
+            <p class="prize-card__hint">ごはんのおかずや食卓の一品になる納豆レシピ</p>
+          </div>
+          <dl class="prize-card__awards">
+            <div class="prize-card__award prize-card__award--top"><dt>最優秀部門賞</dt><dd>常陸牛煌（きらめき＆常陸の輝きセット（５万円相当）</dd></div>
+            <div class="prize-card__award"><dt>優秀賞</dt><dd>常陸牛セット（2万円相当）</dd></div>
+          </dl>
+        </li>
+        <li class="prize-card prize-card--healthy">
+          <div class="prize-card__head">
+            <h4 class="prize-card__name">ヘルシー部門</h4>
+            <p class="prize-card__hint">野菜たっぷり、塩分控えめなど健康を意識した納豆レシピ</p>
+          </div>
+          <dl class="prize-card__awards">
+            <div class="prize-card__award prize-card__award--top"><dt>最優秀部門賞</dt><dd>県認定常陸牛＆県産野菜詰め合わせ（6万円相当）</dd></div>
+            <div class="prize-card__award"><dt>優秀賞</dt><dd>常陸の輝き＆県産野菜詰め合わせ（3万円相当）</dd></div>
+          </dl>
+        </li>
+        <li class="prize-card prize-card--student">
+          <div class="prize-card__head">
+            <h4 class="prize-card__name">学生賞</h4>
+            <p class="prize-card__hint">学生ならではの自由な発想を生かした納豆レシピ（学生限定）</p>
+          </div>
+          <dl class="prize-card__awards">
+            <div class="prize-card__award prize-card__award--top"><dt>最優秀部門賞</dt><dd>Amazonギフトカード3万円分</dd></div>
+            <div class="prize-card__award"><dt>優秀賞</dt><dd>Amazonギフトカード１万円分</dd></div>
+          </dl>
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- 応募期間・審査日程 -->
+    <section class="contest-block" id="schedule" aria-labelledby="schedule-title">
+      <h3 class="contest-block__title" id="schedule-title">応募期間・審査日程</h3>
+      <ol class="schedule">
+        <li class="schedule__item"><span class="schedule__label">応募期間</span><span class="schedule__date"><span>2026年11月30日（月）～</span><wbr><span>2027年１月17日（日）</span></span></li>
+        <li class="schedule__item"><span class="schedule__label">一般投票期間</span><span class="schedule__date"><span>2027年１月18日（月）～</span><wbr><span>２月28日（日）</span></span></li>
+        <li class="schedule__item"><span class="schedule__label">最終審査・受賞レシピ決定</span><span class="schedule__date">2027年３月予定</span></li>
+      </ol>
+    </section>
+
+    <!-- 審査員（予定） -->
+    <section class="contest-block" id="judges" aria-labelledby="judges-title">
+      <h3 class="contest-block__title" id="judges-title">審査員（予定）</h3>
+      <ul class="judges">
+        <li class="judge"><span class="judge__name">眞嶋伸二氏</span><span class="judge__role">（日本調理技能士／中川学園調理技術専門学校統括部長）</span></li>
+        <li class="judge"><span class="judge__name">大和沙織氏</span><span class="judge__role">（フードコーディネーター／お料理教室オムスビ）</span></li>
+      </ul>
+    </section>
+
+    <!-- 審査基準 -->
+    <section class="contest-block" id="criteria" aria-labelledby="criteria-title">
+      <h3 class="contest-block__title" id="criteria-title">審査基準</h3>
+      <ul class="criteria">
+        <li class="criteria__item">家庭で作りやすいような工夫がされているか</li>
+        <li class="criteria__item">アイデアにオリジナリティがあるか</li>
+        <li class="criteria__item">茨城の食材と組み合わせるなど「茨城らしさ」があるか</li>
+        <li class="criteria__item">納豆の消費拡大につながる工夫があるか</li>
+      </ul>
+    </section>
+
+    <!-- 応募必須条件 -->
+    <section class="contest-block" id="conditions" aria-labelledby="conditions-title">
+      <h3 class="contest-block__title" id="conditions-title">応募必須条件</h3>
+      <ul class="contest-list contest-list--terms">
+        <li>茨城県内外を問わず、全国から応募できます。プロ・アマは問いません。ただし、学生部門は学生に限ります。</li>
+        <li>１人で複数部門・複数レシピの応募が可能です。ただし、同じレシピを複数部門に応募することはできません。</li>
+        <li>応募レシピ（写真、タイトル、コメントを含む）は、応募者自身が創作・撮影したものとし、第三者の権利を侵害しないものに限ります。また、他のレシピコンテストに応募済のレシピや、書籍・Webサイト等で公表済のレシピは応募できません。</li>
+        <li>必ず完成した料理の写真を１枚以上添付してください。AIで生成した画像は応募できません。</li>
+        <li>材料の分量は原則として２人分を目安に記載してください。</li>
+        <li>応募は公式Webサイト内の専用フォームからのみ受け付けます。</li>
+        <li>応募に関わる全ての費用は応募者の負担となります。</li>
+        <li>審査結果や選考理由に関するお問い合わせには一切お答えできません</li>
+        <li>応募者は、応募レシピ・写真等について、無償使用権と著作権の譲渡をしていただけるもののみご応募ください。</li>
+        <li>コンテスト終了後、県内の飲食店等でご投稿頂いたレシピをベースにメニュー化することをご承諾の上ご応募ください。</li>
+        <li>賞品の発送先は日本国内に限ります。</li>
+        <li>応募内容について第三者から権利侵害等の申し立てがあった場合、主催者は応募者に事実確認や対応への協力を求めることがあります。応募者の故意・過失に起因する問題については、関係法令に従い対応します。</li>
+        <li>応募時に取得した個人情報は、応募受付、審査、連絡、受賞者への賞品発送など本コンテストの運営に必要な範囲で利用します。</li>
+      </ul>
+    </section>
+
+    <!-- 応募フォーム（読み終わりの位置）：原稿の見出し・文、4 択の案内（リード文）、部門 4 択。4 択はこの 1 か所だけ -->
+    <section class="contest-block contest-block--form" id="form" aria-labelledby="form-title">
+      <h3 class="contest-block__title" id="form-title">応募フォーム</h3>
+      <ul class="contest-list contest-list--form">
+        <li>公式Webサイトの応募フォームからご応募ください。</li>
+      </ul>
+      <div class="choose">
+        <p class="choose__lead"><span class="phrase"><span>納豆を</span><wbr><span>使った</span><wbr><span>レシピを</span><wbr><span>募集します。</span><wbr><span>応募する</span><wbr><span>部門を</span><wbr><span>選んでください。</span></span><br><span class="phrase"><span>部門に</span><wbr><span>よって、</span><wbr><span>入力していただく</span><wbr><span>内容が</span><wbr><span>少し</span><wbr><span>違います。</span></span></p>
+
+        <ul class="choose__list choose__list--4">
+                  <li class="choice recipe-choice recipe-choice--otsumami">
+              <p class="choice__en" aria-hidden="true">Otsumami</p>
+              <a class="choice__link" href="#apply-otsumami" aria-describedby="choice-otsumami">おつまみ部門</a>
+              <p class="choice__hint" id="choice-otsumami"><span class="phrase"><span>日本酒の</span><wbr><span>お供に</span><wbr><span>ぴったりの</span><wbr><span>納豆レシピ</span></span></p>
+              <span class="choice__arrow" aria-hidden="true"></span>
+            </li>
+                  <li class="choice recipe-choice recipe-choice--okazu">
+              <p class="choice__en" aria-hidden="true">Okazu</p>
+              <a class="choice__link" href="#apply-okazu" aria-describedby="choice-okazu">おかず部門</a>
+              <p class="choice__hint" id="choice-okazu"><span class="phrase"><span>ごはんの</span><wbr><span>おかずや</span><wbr><span>食卓の</span><wbr><span>一品に</span><wbr><span>なる</span><wbr><span>納豆レシピ</span></span></p>
+              <span class="choice__arrow" aria-hidden="true"></span>
+            </li>
+                  <li class="choice recipe-choice recipe-choice--healthy">
+              <p class="choice__en" aria-hidden="true">Healthy</p>
+              <a class="choice__link" href="#apply-healthy" aria-describedby="choice-healthy">ヘルシー部門</a>
+              <p class="choice__hint" id="choice-healthy"><span class="phrase"><span>野菜たっぷり、</span><wbr><span>塩分</span><wbr><span>控えめなど</span><wbr><span>健康を</span><wbr><span>意識した</span><wbr><span>納豆レシピ</span></span></p>
+              <span class="choice__arrow" aria-hidden="true"></span>
+            </li>
+                  <li class="choice recipe-choice recipe-choice--student">
+              <p class="choice__en" aria-hidden="true">Student</p>
+              <a class="choice__link" href="#apply-student" aria-describedby="choice-student">学生部門</a>
+              <p class="choice__hint" id="choice-student"><span class="phrase"><span>学生ならではの</span><wbr><span>自由な</span><wbr><span>発想を</span><wbr><span>生かした</span><wbr><span>納豆レシピ</span><wbr><span>（学生限定）</span></span></p>
+              <span class="choice__arrow" aria-hidden="true"></span>
+            </li>
+              </ul>
+      </div>
+    </section>
+  </section>
+</div>
+
+  </main>
+<!-- ============ フッター ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__contact">
+      <a class="site-footer__logo" href="../index.html"><img src="../assets/img/footer-logo.svg" alt="いばらき納豆 日本一奪還プロジェクト" width="240" height="68"></a>
+      <address class="site-footer__address">
+        <p>茨城県 産業戦略部 <br class="u-pc">技術振興局 技術革新課 地域産業振興室</p>
+        <p>〒310-8555 茨城県水戸市笠原町978番6</p>
+        <p class="site-footer__tel"><span>TEL.029-301-3585</span></p>
+      </address>
+      <ul class="sns-links sns-links--footer" aria-label="公式SNS">
+        <li><a class="sns-links__link" href="https://x.com/ibaraki710no1" target="_blank" rel="noopener" aria-label="X（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+        <li><a class="sns-links__link" href="https://www.instagram.com/ibaraki_natto_no1/" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></li>
+      </ul>
+    </div>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <ul class="footer-nav__col footer-nav__col--simple">
+        <li><a class="footer-nav__link" href="../about/index.html">プロジェクトについて</a></li>
+        <li><a class="footer-nav__link" href="../appeal/index.html">特集 納豆の魅力を知る</a></li>
+        <li><a class="footer-nav__link" href="../index.html#news">トピックス</a></li>
+      </ul>
+      <div class="footer-nav__col">
+        <a class="footer-nav__link is-nav-disabled" aria-disabled="true">茨城納豆名鑑</a>
+        <ul class="footer-nav__sub u-pc">
+          <li><a class="is-nav-disabled" aria-disabled="true">お店で食べる</a></li>
+          <li><a class="is-nav-disabled" aria-disabled="true">作り手を知る</a></li>
+          <li><a class="is-nav-disabled" aria-disabled="true">商品を探す</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav__col">
+        <a class="footer-nav__link" href="#">平日納豆1パック宣言</a>
+        <ul class="footer-nav__sub u-pc">
+          <li><a href="#">個人宣言フォーム</a></li>
+          <li><a href="#">企業・団体宣言フォーム</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav__col">
+        <a class="footer-nav__link" href="recipe-new.html">レシピコンテスト</a>
+        <ul class="footer-nav__sub u-pc">
+          <li><a href="recipe-new.html">レシピ投稿フォーム</a></li>
+          <li><a href="ichiran-new.html">投稿レシピ一覧</a></li>
+          <li><a href="#">受賞レシピ一覧</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="site-footer__bottom">
+    <a href="#">プライバシーポリシー</a>
+    <small>&copy; IBARAKI PREFECTURAL GOVERNMENT.</small>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
